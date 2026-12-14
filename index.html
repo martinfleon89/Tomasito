@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pizzería Tomasito · La verdadera pizza al molde</title>
+<meta name="description" content="Pizzería Tomasito, la verdadera pizza al molde en Bahía Blanca. Locales en Washington 486 (Villa Mitre) y 14 de Julio 4201 (Patagonia). Pedí online, mirá la carta y fijate si llegamos a tu casa.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+[hidden]{display:none!important}
+:root{--paper:#fff;--ink:#1a1a1a;--red:#cf0a2c;--blk:#1a1a1a;--mut:#666;--line:#e5e5e5;--ok:#1f8a3b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--paper:#141414;--ink:#f3f3f3;--mut:#aaa;--line:#2e2e2e}}
+*{box-sizing:inherit}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 20px/1.35 "Barlow Condensed",system-ui,sans-serif;padding-bottom:88px}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1;margin:0;letter-spacing:.01em}
+a{color:inherit}.w{max-width:980px;margin:0 auto;padding:0 20px}
+.sec{position:relative;background:var(--c);color:var(--t);padding:64px 0 56px}
+.sec::before{content:"";position:absolute;left:0;right:0;top:-20px;height:21px;background:var(--c);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 21' preserveAspectRatio='none'%3E%3Cpath d='M0 21 L0 8 L14 8 L28 5 L42 9 L56 13 L70 3 L84 4 L98 11 L112 4 L126 8 L140 12 L154 3 L168 11 L182 6 L196 3 L210 4 L224 9 L238 9 L252 4 L266 6 L280 4 L294 11 L308 9 L322 3 L336 12 L350 4 L364 6 L378 13 L392 13 L406 12 L420 8 L420 21Z'/%3E%3C/svg%3E") repeat-x 0 100%/420px 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 21' preserveAspectRatio='none'%3E%3Cpath d='M0 21 L0 8 L14 8 L28 5 L42 9 L56 13 L70 3 L84 4 L98 11 L112 4 L126 8 L140 12 L154 3 L168 11 L182 6 L196 3 L210 4 L224 9 L238 9 L252 4 L266 6 L280 4 L294 11 L308 9 L322 3 L336 12 L350 4 L364 6 L378 13 L392 13 L406 12 L420 8 L420 21Z'/%3E%3C/svg%3E") repeat-x 0 100%/420px 100%}
+.sec h2{font-size:clamp(38px,9vw,60px);margin-bottom:24px;text-align:center}
+.paper{--c:var(--paper);--t:var(--ink)}.paper h2{color:var(--red)}
+.red{--c:var(--red);--t:#fff}.black{--c:#1a1a1a;--t:#fff}
+header{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5;height:70px}
+.burger{position:absolute;left:14px;top:14px;width:46px;height:42px;background:none;border:0;cursor:pointer;display:grid;align-content:center;gap:7px}
+.burger i{display:block;height:3px;background:#fff;border-radius:2px}
+.tab{position:absolute;left:50%;top:0;transform:translateX(-50%);width:128px;height:138px;background:var(--red);border-radius:0 0 64px 64px;display:grid;place-items:center;padding-bottom:10px;text-decoration:none;color:#fff;font:400 22px Anton,Impact,sans-serif}
+.tab img{width:92px;height:auto}
+#nav{position:fixed;inset:0;z-index:2000;background:#1a1a1a;display:grid;place-content:center;gap:18px;text-align:center}
+#nav a{font:400 44px Anton,Impact,sans-serif;text-transform:uppercase;text-decoration:none;color:#fff}
+#nav button{position:absolute;top:18px;left:18px;background:none;border:0;color:#fff;font:400 40px/1 Anton,sans-serif;cursor:pointer}
+.hero{background:radial-gradient(circle at 75% 15%,#7d0a1f,#1a1a1a 68%);color:#fff;min-height:82vh;display:flex;align-items:flex-end;padding:190px 0 70px;text-align:center}
+.hero h1{font-size:clamp(56px,16vw,132px);line-height:.94;text-shadow:0 3px 18px rgba(0,0,0,.5)}
+.hero p{max-width:26ch;margin:18px auto 24px;font-size:24px}
+.btn{display:inline-block;padding:13px 26px;font:400 22px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;background:var(--red);color:#fff;border:3px solid var(--red);margin:0 6px 12px;cursor:pointer;border-radius:4px}
+.btn.alt{background:transparent;color:inherit;border-color:currentColor}
+.hero .btn{background:#fff;color:var(--red);border-color:#fff}.hero .btn.alt{background:transparent;color:#fff}
+.pill{display:inline-block;font-weight:600;font-size:17px;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;margin:0 5px 8px}
+.pill.on{background:var(--ok)}
+.pg{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){.pg{grid-template-columns:repeat(4,1fr)}}
+.t{background:#1a1a1a center/cover;color:#fff;min-height:170px;aspect-ratio:1;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border-radius:6px;position:relative;overflow:hidden}
+.t::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.7));z-index:0}
+.t>*{position:relative;z-index:1}
+.t b{font:400 25px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.t span{font-weight:600;font-size:24px;color:#ffd23f}
+.t em{font-style:normal;font-size:17px;color:#ddd}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;margin-bottom:6px;scrollbar-width:none}
+.tabs button{flex:none;font:400 19px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:9px 18px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:4px}
+.tabs button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.card{background:#2a2a2a;color:#fff;border-radius:6px;padding:22px;margin-bottom:14px}
+.card h3{font-size:32px;margin-bottom:4px}.mut{color:#bdbdbd}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.grid .card{margin:0}.grid .card p{margin:8px 0}
+.club .card{background:var(--red)}
+.cv{background:#1a1a1a;color:#fff;padding:150px 0 40px;text-align:center}
+.cv h2{font-size:clamp(46px,12vw,90px);margin:0}
+.back{display:inline-block;margin:0 0 18px;font-weight:600;text-decoration:none;color:var(--red)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:1000;background:#1a1a1a;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}
+.dock a{flex:1;text-align:center;margin:0;padding:11px 6px;font-size:19px;color:#fff}
+@media(min-width:760px){.dock{display:none}body{padding-bottom:0}}
+footer{position:relative;background:#1a1a1a;color:#bdbdbd;text-align:center;padding:36px 0 40px;font-size:18px}
+footer img{width:84px;display:block;margin:0 auto 12px}
+footer small{display:block;font-size:14px;margin-top:10px;opacity:.7}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+/* ¿Llegamos a tu casa? */
+.zona{display:grid;gap:14px}
+.zona form{display:flex;gap:8px;flex-wrap:wrap}
+.zona input{flex:1 1 220px;min-width:0;font:600 20px "Barlow Condensed",system-ui,sans-serif;padding:12px 14px;border:3px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink)}
+.zona form .btn{margin:0}
+#zres{border-radius:6px;padding:18px 20px;display:none}
+#zres.si{display:block;background:var(--ok);color:#fff}
+#zres.no{display:block;background:#1a1a1a;color:#fff}
+#zres.aviso{display:block;background:#ffd23f;color:#1a1a1a}
+#zres h3{font-size:34px;margin-bottom:6px}
+#zres p{margin:6px 0 12px}
+#zres .btn{background:#fff;color:var(--red);border-color:#fff}
+#zres .btn.alt{background:transparent;color:inherit;border-color:currentColor}
+#zres.aviso .btn{background:var(--red);color:#fff;border-color:var(--red)}
+#zopc{display:grid;gap:6px}
+#zopc button{font:600 19px "Barlow Condensed",system-ui,sans-serif;text-align:left;padding:10px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:4px;cursor:pointer}
+#zmap{height:360px;border-radius:6px;border:2px solid var(--line);z-index:0}
+.leyenda{display:flex;gap:16px;flex-wrap:wrap;font-size:17px;color:var(--mut)}
+.leyenda i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header><button class="burger" id="bg" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button><a class="tab" href="#" aria-label="Pizzería Tomasito"><img src="logo.png" alt="Pizzería Tomasito" width="92" height="92" onerror="this.replaceWith('TOMASITO')"></a></header>
+<div id="nav" hidden><button id="nx" aria-label="Cerrar">×</button><a href="#llegamos">¿Llegamos?</a><a href="#destacados">Los más pedidos</a><a href="#carta">La carta</a><a href="#locales">Locales</a><a href="#club">Club</a></div>
+
+<main id="home">
+<div class="hero"><div class="w">
+<h1>La verdadera pizza al molde</h1>
+<p>Hecha a nuestra manera, en Villa Mitre y Patagonia.</p>
+<div id="heroStatus"></div>
+<a class="btn" href="https://menu.fu.do/pizzer%C3%ADatomasito">Pedir Washington</a><a class="btn alt" href="https://menu.fu.do/pizzeriatomasitopatagonia">Pedir 14 de Julio</a>
+<p style="margin:10px auto 0;font-size:20px"><a href="#llegamos">¿Llegamos a tu casa? Fijate acá</a></p>
+</div></div>
+
+<section class="sec paper" id="llegamos"><div class="w zona">
+<h2>¿Llegamos a tu casa?</h2>
+<p style="text-align:center;margin:-10px auto 6px;max-width:34ch">Escribí tu dirección y te decimos qué local te lleva la pizza.</p>
+<form id="zf">
+<input id="zdir" placeholder="Ej: Brown 1250 o Alem y Brown" autocomplete="street-address" enterkeyhint="search" aria-label="Tu dirección" required>
+<button class="btn">Buscar</button>
+</form>
+<div id="zres" role="status" aria-live="polite"></div>
+<div id="zopc"></div>
+<div id="zmap" aria-label="Mapa de las zonas de envío"></div>
+<div class="leyenda"><span><i style="background:#cf0a2c"></i>Zona Washington</span><span><i style="background:#1f6fd1"></i>Zona 14 de Julio</span><span>También podés tocar el mapa.</span></div>
+</div></section>
+
+<section class="sec black" id="destacados"><div class="w">
+<h2>Los más pedidos</h2>
+<div class="pg" id="top"></div>
+<p style="text-align:center;margin:26px 0 0"><a class="btn" href="#carta">Ver la carta completa</a></p>
+</div></section>
+
+<section class="sec red"><div class="w" style="text-align:center">
+<h2>Hecho a nuestra manera</h2>
+<p style="max-width:28ch;margin:0 auto;font-size:26px">Masa esponjosa, queso hasta el borde y sándwiches en masa de pizza.</p>
+</div></section>
+
+<section class="sec black" id="locales"><div class="w">
+<h2>Estamos cerca</h2>
+<div class="grid" id="locals"></div>
+</div></section>
+
+<section class="sec paper club" id="club"><div class="w">
+<h2>Club Tomasito</h2>
+<div class="grid">
+<div class="card"><h3>Plan gratis</h3><p>Sumás 10 puntos por cada $1.000 de compra y los cambiás por snacks, bebidas y porciones.</p></div>
+<div class="card"><h3>Ya llega</h3><p>Estamos armando tu credencial de socio con código QR. Preguntá en el local cómo anotarte primero.</p></div>
+</div></div></section>
+</main>
+
+<main id="cview" hidden>
+<div class="cv"><div class="w"><h2>Nuestra carta</h2></div></div>
+<section class="sec paper" style="padding-top:44px"><div class="w">
+<a class="back" href="#">← Volver al inicio</a>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="pg" id="menu"></div>
+<p class="mut" style="font-size:18px;margin-top:20px">Precios de referencia. Bebidas, cervezas y snacks los ves en la tienda de Fudo.</p>
+</div></section>
+</main>
+
+<footer><img src="logo.png" alt="" width="84" height="84" onerror="this.remove()">Pizzería Tomasito® · Bahía Blanca · <a href="https://www.instagram.com/pizzeriatomasito">@pizzeriatomasito</a>
+<small>Direcciones: <a href="https://www.argentina.gob.ar/georef">Servicio Georef – argentina.gob.ar/georef</a> · Mapa: © OpenStreetMap</small></footer>
+
+<div class="dock"><a class="btn" href="https://menu.fu.do/pizzer%C3%ADatomasito">Pedir Washington</a><a class="btn alt" href="https://menu.fu.do/pizzeriatomasitopatagonia">Pedir 14 de Julio</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+var L0=[
+ {n:"Washington 486",z:"Villa Mitre",wa:"5492915111243",tel:"291 511 1243",fudo:"https://menu.fu.do/pizzer%C3%ADatomasito",py:"https://www.pedidosya.com.ar/restaurantes/bahia-blanca/pizzeria-tomasito-villa-mitre-6ddcd890-b189-4ae1-89aa-b2f4a9d9bc54-menu",h:[[690,840],[1200,1440]],ht:"Mediodía 11:30 a 14:00 · Noche 20:00 a 00:00",color:"#cf0a2c",
+  zona:[[-38.698773,-62.2663485],[-38.7013663,-62.2715479],[-38.703504,-62.2699302],[-38.7183922,-62.2890185],[-38.7413495,-62.2592788],[-38.737961,-62.254979],[-38.7465845,-62.2431344],[-38.7440978,-62.2398642],[-38.7457467,-62.2376815],[-38.743579,-62.2350793],[-38.747737,-62.2276779],[-38.7358436,-62.2129261],[-38.7308105,-62.2150789],[-38.7253302,-62.2222466],[-38.7218448,-62.2265771],[-38.7198047,-62.2240281],[-38.7182031,-62.2259177],[-38.7140755,-62.2217481],[-38.7154793,-62.2239652],[-38.7122626,-62.2272286],[-38.7138152,-62.2310949],[-38.7126209,-62.2370116],[-38.7111408,-62.2399754],[-38.7035721,-62.2506254],[-38.7061273,-62.2532973],[-38.7087666,-62.257171],[-38.7070409,-62.2580349],[-38.705707,-62.2611695],[-38.7041241,-62.262188],[-38.7030369,-62.2638501],[-38.6988736,-62.2664142],[-38.698773,-62.2663485]]},
+ {n:"14 de Julio 4201",z:"Patagonia",wa:"5492914272721",tel:"291 427 2721",fudo:"https://menu.fu.do/pizzeriatomasitopatagonia",rp:"https://www.rappi.com.ar/restaurantes/delivery/71156-pizzeria-tomasito-patagonia",py:"https://www.pedidosya.com.ar/restaurantes/bahia-blanca/pizzeria-tomasito-patagonia-ab04d17a-a302-4778-9458-06d48a2825e3-menu",h:[[1200,1440]],ht:"Solo noche: 20:00 a 00:00",color:"#1f6fd1",
+  zona:[]}
+];
+function now(){var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Argentina/Buenos_Aires",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday),m:+o.hour*60+ +o.minute}}
+function fm(m){return String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
+function st(l){var t=now(),i,w;if(t.d!==1){for(i=0;i<l.h.length;i++){w=l.h[i];if(t.m>=w[0]&&t.m<w[1])return{o:1,t:"Abierto ahora"}}
+for(i=0;i<l.h.length;i++){if(t.m<l.h[i][0])return{o:0,t:"Cerrado · abre hoy a las "+fm(l.h[i][0])}}}
+var d=(t.d+1)%7;if(d===1)return{o:0,t:"Cerrado · abre el martes a las "+fm(l.h[0][0])};return{o:0,t:"Cerrado · abre mañana a las "+fm(l.h[0][0])}}
+function botones(l){return '<a class="btn" href="'+l.fudo+'">Pedir</a>'+(l.py?'<a class="btn alt" href="'+l.py+'">PedidosYa</a>':'')+(l.rp?'<a class="btn alt" href="'+l.rp+'">Rappi</a>':'')+'<a class="btn alt" href="https://wa.me/'+l.wa+'">WhatsApp</a>'}
+var lh="",hs="",MQ=["Washington+486","14+de+Julio+4201"];
+L0.forEach(function(l,k){var s=st(l);hs+='<span class="pill'+(s.o?' on':'')+'">'+l.n.split(" ")[0]+" "+l.n.split(" ")[1]+": "+s.t+"</span>";
+lh+='<div class="card"><h3>'+l.n+'</h3><p class="mut" style="margin:0 0 10px">'+l.z+'</p><span class="pill'+(s.o?' on':'')+'">'+s.t+'</span><p>'+l.ht+'<br>Lunes cerrado</p>'+botones(l)+'<a class="btn alt" href="https://www.google.com/maps/search/?api=1&query='+MQ[k]+'+Bah%C3%ADa+Blanca">Mapa</a></div>'});
+document.getElementById("locals").innerHTML=lh;document.getElementById("heroStatus").innerHTML=hs;
+var $=function(n){return"$"+n.toLocaleString("es-AR")};
+var C={
+"Pizzas":{i:[["Muzzarella",21800,11100],["Muzzarella y aceitunas",23800,12100],["Muzzarella y jamón",24600,12500],["Muzzarella y morrones",24600,12500],["Especial",27500,14000],["Súper",29300,14800],["Cantimpalo",26800,13600],["Palmitos",35300,17800],["Hawaiana",34100,17300],["Pepperoni",26800,13600],["Mega Muzza",34100,17300],["Napolitana",27500,14000],["Veggie",35300,17800],["Capresse",26200,14600],["Quatro Quesos",35300,17800],["Panceta",27600,14000],["Bomba Cheddar",35300,17800],["Bomba Roque",35300,17800],["Roquefort",27600,14000],["Premium",36400,18400],["Lomito al verdeo",34100,17300],["Crudo y rúcula",38000,19100],["Carioca",33600,17000],["Fugazza",22100,11200],["Fugazzeta",26200,13300],["Cancha",18000,9100],["Pizza del Mes",35300,17800],["Porción de muzzarella",3000]]},
+"Rellenas":{i:[["Rellena clásica",42300],["Rellena Extrema",48900],["Fugazzeta rellena",39500]]},
+"Sándwiches":{i:[["Sándwich Tomasito",23900],["Sándwich Primavera",20900],["Sándwich integral",26900]]},
+"Veganas":{i:[["Vegana 1",25100,12800],["Vegana 2",29400,14900],["Vegana 3",26800,13600]]},
+"Sin TACC":{i:[["Muzza y cantimpalo",23800],["Muzza y jamón",23800],["Cuatro quesos",23800]]},
+"Promos":{i:[["Promo Juntada",43600],["Promo Explosiva",28250],["Promo Clásica",17850]]}
+};
+function tile(x){return'<div class="t"><b>'+x[0]+'</b><span>'+$(x[1])+'</span>'+(x[2]?'<em>Media '+$(x[2])+'</em>':'')+'</div>'}
+var H=[["Pizza del Mes","Pizzas"],["Bomba Cheddar","Pizzas"],["Muzzarella","Pizzas"],["Sándwich Tomasito","Sándwiches"]];
+document.getElementById("top").innerHTML=H.map(function(h){return tile(C[h[1]].i.filter(function(i){return i[0]===h[0]})[0])}).join("");
+var tb=document.getElementById("tabs"),mn=document.getElementById("menu");
+function show(k){Array.prototype.forEach.call(tb.children,function(b){b.setAttribute("aria-selected",b.getAttribute("data-k")===k)});mn.innerHTML=C[k].i.map(tile).join("")}
+Object.keys(C).forEach(function(k){var b=document.createElement("button");b.setAttribute("data-k",k);b.setAttribute("role","tab");b.textContent=k;b.onclick=function(){show(k)};tb.appendChild(b)});
+show("Pizzas");
+var hm=document.getElementById("home"),cv=document.getElementById("cview"),nv=document.getElementById("nav"),bg=document.getElementById("bg");
+function nav(o){nv.hidden=!o;bg.setAttribute("aria-expanded",o)}
+bg.onclick=function(){nav(true)};document.getElementById("nx").onclick=function(){nav(false)};
+Array.prototype.forEach.call(nv.querySelectorAll("a"),function(a){a.onclick=function(){nav(false)}});
+function route(){var h=location.hash.slice(1),c=h==="carta";hm.hidden=c;cv.hidden=!c;if(c){window.scrollTo(0,0)}else if(h&&document.getElementById(h)){document.getElementById(h).scrollIntoView()}else{window.scrollTo(0,0)}if(!c&&mapa)setTimeout(function(){mapa.invalidateSize()},50)}
+window.addEventListener("hashchange",route);
+
+/* ===== ¿Llegamos a tu casa? ===== */
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var GEOREF="https://apis.datos.gob.ar/georef/api/v2.0/direcciones?";
+var mapa=null,pin=null;
+function dentro(Z,lat,lng){var c=false;for(var i=0,j=Z.length-1;i<Z.length;j=i++){var yi=Z[i][0],xi=Z[i][1],yj=Z[j][0],xj=Z[j][1];if((yi>lat)!==(yj>lat)&&lng<(xj-xi)*(lat-yi)/(yj-yi)+xi)c=!c}return c}
+function km(a,b){var R=6371,r=function(x){return x*Math.PI/180},dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);var h=Math.pow(Math.sin(dl/2),2)+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.pow(Math.sin(dn/2),2);return 2*R*Math.asin(Math.sqrt(h))}
+function centro(Z){var la=0,lo=0;Z.forEach(function(p){la+=p[0];lo+=p[1]});return[la/Z.length,lo/Z.length]}
+function zres(c,h){var r=document.getElementById("zres");r.className=c;r.innerHTML=h}
+if(window.L&&L.map){
+ mapa=L.map("zmap",{scrollWheelZoom:false});
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(mapa);
+ var b=null;
+ L0.forEach(function(l){if(l.zona.length){var p=L.polygon(l.zona,{color:l.color,weight:2,fillOpacity:.15}).addTo(mapa);b=b?b.extend(p.getBounds()):p.getBounds()}});
+ if(b)mapa.fitBounds(b);else mapa.setView([-38.72,-62.26],13);
+ mapa.on("click",function(e){resolver(e.latlng.lat,e.latlng.lng,"El punto que marcaste")});
+ L0.forEach(function(l){fetch(GEOREF+new URLSearchParams({direccion:l.n,provincia:"Buenos Aires",departamento:"Bahía Blanca",max:"1"})).then(function(r){return r.json()}).then(function(j){var u=j.direcciones&&j.direcciones[0]&&j.direcciones[0].ubicacion;if(u&&u.lat!=null){l.pos=[u.lat,u.lon];L.circleMarker(l.pos,{radius:8,color:"#fff",weight:2,fillColor:l.color,fillOpacity:1}).addTo(mapa).bindTooltip("Tomasito "+l.n)}}).catch(function(){})});
+}else{document.getElementById("zmap").hidden=true}
+function resolver(lat,lng,texto){
+ var p=[lat,lng];
+ if(mapa){if(pin)pin.remove();pin=L.marker(p).addTo(mapa);mapa.setView(p,Math.max(mapa.getZoom(),14))}
+ var cand=L0.filter(function(l){return l.zona.length&&dentro(l.zona,lat,lng)});
+ var ref=function(l){return l.pos||(l.zona.length?centro(l.zona):null)};
+ var cerca=function(ls){return ls.filter(ref).sort(function(a,b){return km(ref(a),p)-km(ref(b),p)})[0]||ls[0]};
+ if(cand.length){
+  var l=cerca(cand),s=st(l);
+  zres("si","<h3>¡Sí, llegamos!</h3><p>"+esc(texto)+"<br>Te lo llevamos desde <b>"+l.n+"</b> ("+l.z+"). "+s.t+".</p>"+botones(l));
+ }else{
+  var sinZona=L0.filter(function(l){return!l.zona.length});
+  var c=cerca(L0),s2=st(c);
+  zres("no","<h3>No llegamos a esa dirección</h3><p>"+esc(texto)+"<br>Podés retirar en <b>"+c.n+"</b> ("+c.z+"), "+c.ht.toLowerCase()+". "+s2.t+".</p>"+botones(c)+
+   (sinZona.length?'<p style="font-size:17px;opacity:.85">¿Dudas? Escribinos por WhatsApp y te confirmamos.</p>':""));
+ }
+}
+function usar(d){
+ document.getElementById("zopc").innerHTML="";
+ var u=d.ubicacion||{},nom=(d.nomenclatura||(d.calle&&d.calle.nombre)||"").replace(/, Bah[ií]a Blanca.*$/i,"");
+ if(u.lat==null||u.lon==null){zres("aviso","<h3>No encontramos esa altura</h3><p>"+esc(nom)+"<br>Probá con dos calles que se crucen (ej: Alem y Brown) o tocá tu casa en el mapa.</p>");return}
+ resolver(u.lat,u.lon,nom);
+}
+document.getElementById("zf").addEventListener("submit",function(e){
+ e.preventDefault();var q=document.getElementById("zdir").value.trim();if(!q)return;
+ zres("aviso","<p style='margin:0'>Buscando…</p>");document.getElementById("zopc").innerHTML="";
+ fetch(GEOREF+new URLSearchParams({direccion:q,provincia:"Buenos Aires",departamento:"Bahía Blanca",max:"5"})).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var ds=j.direcciones||[];
+  if(!ds.length){zres("aviso","<h3>No encontramos esa dirección</h3><p>Revisá cómo está escrita, probá con dos calles que se crucen o tocá tu casa en el mapa.</p>");return}
+  if(ds.length===1){usar(ds[0]);return}
+  zres("aviso","<h3>¿Cuál de estas es?</h3>");
+  ds.forEach(function(d){var b=document.createElement("button");b.textContent=d.nomenclatura||(d.calle&&d.calle.nombre)||"Opción";b.onclick=function(){usar(d)};document.getElementById("zopc").appendChild(b)});
+ }).catch(function(){zres("aviso","<h3>No pudimos buscar la dirección</h3><p>Probá de nuevo en un rato o tocá tu casa en el mapa.</p>")});
+});
+route();
+</script>
+</body>
+</html>
