@@ -1,0 +1,27 @@
+name: Bajar fotos de Fudo
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "IDs de productos de Fudo separados por espacio"
+        required: true
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar
+        run: |
+          mkdir -p fotos
+          for id in ${{ github.event.inputs.ids }}; do
+            curl -fsSL "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/277468/common/products/$id" -o "fotos/fudo-$id.jpg" && echo "ok $id" || echo "falla $id"
+          done
+          ls -la fotos
+      - name: Guardar
+        run: |
+          git config user.name "Tomasito bot"
+          git config user.email "actions@github.com"
+          git add fotos
+          git diff --cached --quiet || (git commit -m "Fotos de Fudo" && git push)
