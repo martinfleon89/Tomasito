@@ -91,6 +91,27 @@ footer small{display:block;font-size:14px;margin-top:10px;opacity:.7}
 #zmap{height:360px;border-radius:6px;border:2px solid var(--line);z-index:0}
 .leyenda{display:flex;gap:16px;flex-wrap:wrap;font-size:17px;color:var(--mut)}
 .leyenda i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* Diseño: hero con fotos, banda con foto, redes y delivery */
+.hero{position:relative;overflow:hidden;background:#1a1a1a}
+.hero .w{position:relative;z-index:2}
+.slides{position:absolute;inset:0;z-index:0}
+.slides div{position:absolute;inset:0;background:#1a1a1a center/cover;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 7s ease}
+.slides div.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.25) 40%,rgba(0,0,0,.8))}
+.foto{--c:#1a1a1a;--t:#fff;background:#1a1a1a center/cover;text-align:center;padding:110px 0 100px;overflow:visible}
+.foto::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:0}
+.foto .w{position:relative;z-index:1}
+.foto h2{font-size:clamp(54px,15vw,110px);line-height:.9;margin-bottom:26px;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.foto h2 small{display:block;font-size:.42em;letter-spacing:.06em}
+.band{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
+.band h2{margin:0;font-size:clamp(34px,8vw,52px);text-align:left;line-height:.95}
+.ico{width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--red);text-decoration:none;transition:transform .2s}
+.ico:hover{transform:scale(1.1) rotate(-6deg)}
+.ico svg{width:32px;height:32px;fill:currentColor}
+.app{width:84px;height:84px;border-radius:50%;background:#1a1a1a;color:#fff;display:grid;place-items:center;text-decoration:none;font:400 17px/1 Anton,Impact,sans-serif;text-transform:uppercase;text-align:center;border:3px dashed #fff;outline:4px solid #1a1a1a;transition:transform .2s}
+.app:hover{transform:scale(1.08) rotate(5deg)}
+.paper .band h2{color:var(--red)}
 </style>
 </head>
 <body>
@@ -98,7 +119,7 @@ footer small{display:block;font-size:14px;margin-top:10px;opacity:.7}
 <div id="nav" hidden><button id="nx" aria-label="Cerrar">×</button><a href="#llegamos">¿Llegamos?</a><a href="#destacados">Los más pedidos</a><a href="#carta">La carta</a><a href="#locales">Locales</a><a href="#juegos">Juegos</a><a href="#club">Club</a></div>
 
 <main id="home">
-<div class="hero"><div class="w">
+<div class="hero"><div class="slides" id="slides"></div><div class="w">
 <h1>La verdadera pizza al molde</h1>
 <p>Hecha a nuestra manera, en Villa Mitre y Patagonia.</p>
 <div id="heroStatus"></div>
@@ -133,6 +154,24 @@ footer small{display:block;font-size:14px;margin-top:10px;opacity:.7}
 <section class="sec black" id="locales"><div class="w">
 <h2>Estamos cerca</h2>
 <div class="grid" id="locals"></div>
+</div></section>
+
+<section class="sec foto" id="tentate"><div class="w">
+<h2>Tentate<small>con nuestras pizzas</small></h2>
+<a class="btn" href="#carta">Conocelas</a>
+</div></section>
+
+<section class="sec red"><div class="w band">
+<h2>Nuestras<br>redes ♥</h2>
+<a class="ico" href="https://www.instagram.com/pizzeriatomasito" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.2-9.6a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a>
+<a class="ico" href="https://wa.me/5492915111243" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.9-.9-2.8-2.4-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg></a>
+</div></section>
+
+<section class="sec paper"><div class="w band">
+<h2>Sale<br>delivery</h2>
+<a class="app" href="https://www.pedidosya.com.ar/restaurantes/bahia-blanca/pizzeria-tomasito-villa-mitre-6ddcd890-b189-4ae1-89aa-b2f4a9d9bc54-menu">Pedidos<br>Ya</a>
+<a class="app" href="https://www.rappi.com.ar/restaurantes/delivery/71156-pizzeria-tomasito-patagonia">Rappi</a>
+<a class="app" href="https://menu.fu.do/pizzer%C3%ADatomasito" style="background:var(--red)">Pedí<br>directo</a>
 </div></section>
 
 <section class="sec red" id="juegos"><div class="w" style="text-align:center">
@@ -259,6 +298,11 @@ document.getElementById("zf").addEventListener("submit",function(e){
  }).catch(function(){zres("aviso","<h3>No pudimos buscar la dirección</h3><p>Probá de nuevo en un rato o tocá tu casa en el mapa.</p>")});
 });
 route();
+
+(function(){var F=["Bomba Cheddar","Muzzarella","Sándwich Tomasito","Especial","Palmitos"].map(function(n){return IMG[n]}).filter(Boolean),s=document.getElementById("slides");if(!s||!F.length)return;
+s.innerHTML=F.map(function(u){return'<div style="background-image:url('+u+')"></div>'}).join("");var d=s.children,i=0;d[0].className="on";
+setInterval(function(){d[i].className="";i=(i+1)%d.length;d[i].className="on"},4500);
+var t=document.getElementById("tentate");if(t&&IMG["Capresse"])t.style.backgroundImage="url("+IMG["Capresse"]+")"})();
 </script>
 </body>
 </html>
