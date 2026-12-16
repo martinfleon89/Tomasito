@@ -1,0 +1,26 @@
+name: Sincronizar precios desde Fudo
+on:
+  schedule:
+    - cron: "0 */3 * * *"   # cada 3 horas
+  workflow_dispatch: {}      # botón "Run workflow" para correrlo a mano
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Leer Fudo y actualizar archivos
+        env:
+          FUDO_API_KEY: ${{ secrets.FUDO_API_KEY }}
+          FUDO_API_SECRET: ${{ secrets.FUDO_API_SECRET }}
+        run: python scripts/sync_fudo.py
+      - name: Guardar cambios
+        run: |
+          git config user.name "Tomasito bot"
+          git config user.email "actions@github.com"
+          git add catalogo.csv index.html precios.json
+          git diff --cached --quiet || (git commit -m "Precios desde Fudo" && git push)
