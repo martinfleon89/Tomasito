@@ -16,7 +16,10 @@ jobs:
         run: |
           mkdir -p fotos
           for id in ${{ github.event.inputs.ids }}; do
-            curl -fsSL "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/277468/common/products/$id" -o "fotos/fudo-$id.jpg" && echo "ok $id" || echo "falla $id"
+            case "$id" in
+              http*) n=$(basename "$id" | cut -d. -f1 | cut -c1-12); curl -fsSL "$id" -o "fotos/web-$n.jpg" && echo "ok $id" || echo "falla $id";;
+              *) curl -fsSL "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/277468/common/products/$id" -o "fotos/fudo-$id.jpg" && echo "ok $id" || echo "falla $id";;
+            esac
           done
           ls -la fotos
       - name: Guardar
