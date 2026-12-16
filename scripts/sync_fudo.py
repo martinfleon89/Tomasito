@@ -81,9 +81,12 @@ def main():
     html = open("index.html", encoding="utf-8").read()
     def fix(m):
         nombre = m.group(1); ids = WEB.get(nombre)
-        if not ids or ids[0] not in P:
-            return m.group(0)
-        nuevo = f'["{nombre}",{P[ids[0]]["precio"]}' + (f',{P[ids[1]]["precio"]}' if ids[1] in P else "") + "]"
+        ok = lambda i: i in P and P[i]["activo"] and P[i]["precio"] > 0
+        if not ids or not ok(ids[0]):
+            return m.group(0)  # desactivado o sin precio en Fudo: dejo lo que estaba
+        viejo = re.findall(r"\d+", m.group(0)[len(nombre) + 3:])
+        media = P[ids[1]]["precio"] if ids[1] and ok(ids[1]) else (int(viejo[1]) if len(viejo) > 1 else None)
+        nuevo = f'["{nombre}",{P[ids[0]]["precio"]}' + (f",{media}" if media else "") + "]"
         if nuevo != m.group(0):
             cambios.append(f"Web {m.group(0)} -> {nuevo}")
         return nuevo
