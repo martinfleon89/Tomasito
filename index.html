@@ -137,7 +137,7 @@ footer small{display:block;font-size:14px;margin-top:10px;opacity:.7}
 <div id="zres" role="status" aria-live="polite"></div>
 <div id="zopc"></div>
 <div id="zmap" aria-label="Mapa de las zonas de envío"></div>
-<div class="leyenda"><span><i style="background:#cf0a2c"></i>Zona Washington</span><span><i style="background:#1f6fd1"></i>Zona 14 de Julio</span><span>También podés tocar el mapa.</span></div>
+<div class="leyenda"><span><i style="background:#cf0a2c"></i>Zona Washington</span><span><i style="background:#1f6fd1"></i>Zona 14 de Julio</span><span>Tocá el mapa para marcar tu casa. Para moverlo, apretá "Mover mapa".</span></div>
 </div></section>
 
 <section class="sec black" id="destacados"><div class="w">
@@ -256,11 +256,17 @@ function km(a,b){var R=6371,r=function(x){return x*Math.PI/180},dl=r(b[0]-a[0]),
 function centro(Z){var la=0,lo=0;Z.forEach(function(p){la+=p[0];lo+=p[1]});return[la/Z.length,lo/Z.length]}
 function zres(c,h){var r=document.getElementById("zres");r.className=c;r.innerHTML=h}
 if(window.L&&L.map){
- mapa=L.map("zmap",{scrollWheelZoom:false});
+ var tactil=("ontouchstart" in window)||navigator.maxTouchPoints>0;
+ mapa=L.map("zmap",{scrollWheelZoom:false,dragging:!tactil,touchZoom:true,maxBounds:[[-38.86,-62.48],[-38.60,-62.05]],maxBoundsViscosity:1,minZoom:11});
  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(mapa);
  var b=null;
  L0.forEach(function(l){if(l.zona.length){var p=L.polygon(l.zona,{color:l.color,weight:2,fillOpacity:.15}).addTo(mapa);b=b?b.extend(p.getBounds()):p.getBounds()}});
- if(b)mapa.fitBounds(b);else mapa.setView([-38.72,-62.26],13);
+ var B0=b?b.extend([[-38.692,-62.22],[-38.705,-62.30]]):null;
+ window.centrarMapa=function(){if(B0)mapa.fitBounds(B0,{padding:[12,12]});else mapa.setView([-38.715,-62.26],12)};
+ centrarMapa();
+ var Ctl=L.Control.extend({onAdd:function(){var d=L.DomUtil.create("button","zc");d.type="button";d.textContent="Centrar";d.style.cssText="font:400 15px Anton,Impact,sans-serif;text-transform:uppercase;padding:6px 10px;background:#fff;color:#cf0a2c;border:2px solid #cf0a2c;border-radius:4px;cursor:pointer";L.DomEvent.on(d,"click",function(e){L.DomEvent.stop(e);centrarMapa()});return d}});
+ new Ctl({position:"topright"}).addTo(mapa);
+ if(tactil){var Mv=L.Control.extend({onAdd:function(){var d=L.DomUtil.create("button","zm");d.type="button";d.textContent="Mover mapa";d.style.cssText="font:400 15px Anton,Impact,sans-serif;text-transform:uppercase;padding:6px 10px;background:#cf0a2c;color:#fff;border:2px solid #cf0a2c;border-radius:4px;cursor:pointer;margin-top:6px";L.DomEvent.on(d,"click",function(e){L.DomEvent.stop(e);if(mapa.dragging.enabled()){mapa.dragging.disable();d.textContent="Mover mapa"}else{mapa.dragging.enable();d.textContent="Listo"}});return d}});new Mv({position:"topright"}).addTo(mapa)}
  mapa.on("click",function(e){resolver(e.latlng.lat,e.latlng.lng,"El punto que marcaste")});
  L0.forEach(function(l){fetch(GEOREF+new URLSearchParams({direccion:l.n,provincia:"Buenos Aires",departamento:"Bahía Blanca",max:"1"})).then(function(r){return r.json()}).then(function(j){var u=j.direcciones&&j.direcciones[0]&&j.direcciones[0].ubicacion;if(u&&u.lat!=null){l.pos=[u.lat,u.lon];L.circleMarker(l.pos,{radius:8,color:"#fff",weight:2,fillColor:l.color,fillOpacity:1}).addTo(mapa).bindTooltip("Tomasito "+l.n)}}).catch(function(){})});
 }else{document.getElementById("zmap").hidden=true}
