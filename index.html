@@ -176,11 +176,11 @@ lh+='<div class="card"><h3>'+l.n+'</h3><p class="mut" style="margin:0 0 10px">'+
 document.getElementById("locals").innerHTML=lh;document.getElementById("heroStatus").innerHTML=hs;
 var $=function(n){return"$"+n.toLocaleString("es-AR")};
 var C={
-"Pizzas":{i:[["Muzzarella",24000,12300],["Muzzarella y aceitunas",26200,13400],["Muzzarella y jamón",27100,13800],["Muzzarella y morrones",27100,13800],["Especial",30300,15400],["Súper",32300,16300],["Cantimpalo",29500,15000],["Palmitos",38900,19600],["Hawaiana",37600,19100],["Pepperoni",29500,15000],["Mega Muzza",37600,19100],["Napolitana",30300,15400],["Veggie",38900,19600],["Capresse",28900,16100],["Quatro Quesos",38900,19600],["Panceta",30400,15400],["Bomba Cheddar",38900,19600],["Bomba Roque",38900,19600],["Roquefort",30400,15400],["Premium",40100,20300],["Lomito al verdeo",37600,19100],["Crudo y rúcula",41800,21100],["Carioca",37000,18700],["Fugazza",24400,12400],["Fugazzeta",28900,14700],["Cancha",19800,10100],["Pizza del Mes",38900,19600],["Porción de muzzarella",3300]]},
+"Pizzas":{i:[["Muzzarella",24000,12300],["Muzzarella y aceitunas",26200,13400],["Muzzarella y jamón",27100,13800],["Muzzarella y morrones",27100,13800],["Especial",30300,15400],["Súper",32300,16300],["Cantimpalo",29500,15000],["Palmitos",38900,19600],["Hawaiana",37600,19100],["Pepperoni",29500,15000],["Mega Muzza",37600,19100],["Napolitana",30300,15400],["Veggie",38900,19600],["Capresse",28900,16100],["Quatro Quesos",38900,19600],["Panceta",30400,15400],["Bomba Cheddar",38900,19600],["Bomba Roque",38900,19600],["Roquefort",30400,15400],["Premium",40100,20300],["Lomito al verdeo",37600,19100],["Crudo y rúcula",41800,21100],["Carioca",37000,18700],["Fugazza",24400,12400],["Fugazzeta",28900,14700],["Cancha",19800,10100],["Pizza del Mes",0,0],["Porción de muzzarella",3300]]},
 "Rellenas":{i:[["Rellena clásica",46600],["Rellena Extrema",53800],["Fugazzeta rellena",43500]]},
 "Sándwiches":{i:[["Sándwich Tomasito",26300],["Sándwich Primavera",23000],["Sándwich integral",29600]]},
 "Veganas":{i:[["Vegana 1",27700,14100],["Vegana 2",32400,16400],["Vegana 3",29500,15000]]},
-"Sin TACC":{i:[["Muzza y cantimpalo",26200],["Muzza y jamón",26200],["Cuatro quesos",26200]]},
+"Sin TACC":{i:[["Muzza y cantimpalo",26200],["Muzza y jamón",26200],["Cuatro quesos",23800]]},
 "Promos":{i:[["Promo Juntada",48000],["Promo Explosiva",31100],["Promo Clásica",19700]]}
 };
 function tile(x){return'<div class="t"><b>'+x[0]+'</b><span>'+$(x[1])+'</span>'+(x[2]?'<em>Media '+$(x[2])+'</em>':'')+'</div>'}

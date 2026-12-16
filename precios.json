@@ -1,0 +1,2936 @@
+{
+"1": {
+"nombre": "Media Muzzarella (1/2)",
+"precio": 12300,
+"activo": true,
+"cat": "Media pizza"
+},
+"2": {
+"nombre": "Media Muzzarella y Morrones (1/2)",
+"precio": 13800,
+"activo": true,
+"cat": "Media pizza"
+},
+"3": {
+"nombre": "Muzzarella y Aceitunas",
+"precio": 26200,
+"activo": true,
+"cat": "Pizzas"
+},
+"4": {
+"nombre": "Media Muzzarella y Aceitunas (1/2)",
+"precio": 13400,
+"activo": true,
+"cat": "Media pizza"
+},
+"5": {
+"nombre": "Muzzarella y Jamón",
+"precio": 27100,
+"activo": true,
+"cat": "Pizzas"
+},
+"6": {
+"nombre": "Muzzarella",
+"precio": 24000,
+"activo": true,
+"cat": "Pizzas"
+},
+"7": {
+"nombre": "Muzzarella y Anchoas",
+"precio": 30300,
+"activo": true,
+"cat": "Pizzas"
+},
+"8": {
+"nombre": "Media Muzzarella y Jamón (1/2)",
+"precio": 13800,
+"activo": true,
+"cat": "Media pizza"
+},
+"9": {
+"nombre": "Muzzarella y Morrones",
+"precio": 27100,
+"activo": true,
+"cat": "Pizzas"
+},
+"10": {
+"nombre": "Media Muzzarella y Anchoas (1/2)",
+"precio": 15400,
+"activo": true,
+"cat": "Media pizza"
+},
+"11": {
+"nombre": "Especial",
+"precio": 30300,
+"activo": true,
+"cat": "Pizzas"
+},
+"12": {
+"nombre": "Media Especial (1/2)",
+"precio": 15400,
+"activo": true,
+"cat": "Media pizza"
+},
+"13": {
+"nombre": "Súper",
+"precio": 32300,
+"activo": true,
+"cat": "Pizzas"
+},
+"14": {
+"nombre": "Media Súper (1/2)",
+"precio": 16300,
+"activo": true,
+"cat": "Media pizza"
+},
+"15": {
+"nombre": "Cantimpalo",
+"precio": 29500,
+"activo": true,
+"cat": "Pizzas"
+},
+"16": {
+"nombre": "Media Cantimpalo (1/2)",
+"precio": 15000,
+"activo": true,
+"cat": "Media pizza"
+},
+"17": {
+"nombre": "Palmitos",
+"precio": 38900,
+"activo": true,
+"cat": "Pizzas"
+},
+"18": {
+"nombre": "Respaldo de Fudo",
+"precio": 0,
+"activo": true,
+"cat": "Adicional"
+},
+"19": {
+"nombre": "Hawaiana",
+"precio": 37600,
+"activo": true,
+"cat": "Pizzas"
+},
+"20": {
+"nombre": "Media Hawaiana (1/2)",
+"precio": 19100,
+"activo": true,
+"cat": "Media pizza"
+},
+"21": {
+"nombre": "Pepperoni",
+"precio": 29500,
+"activo": true,
+"cat": "Pizzas"
+},
+"22": {
+"nombre": "Media Pepperoni (1/2)",
+"precio": 15000,
+"activo": true,
+"cat": "Media pizza"
+},
+"23": {
+"nombre": "Pizza Mega Muzza",
+"precio": 37600,
+"activo": true,
+"cat": "Pizzas"
+},
+"24": {
+"nombre": "Media Mega Muzza (1/2)",
+"precio": 19100,
+"activo": true,
+"cat": "Media pizza"
+},
+"25": {
+"nombre": "Bomba Roque",
+"precio": 38900,
+"activo": true,
+"cat": "Pizzas"
+},
+"26": {
+"nombre": "Media Bomba Roque (1/2)",
+"precio": 19600,
+"activo": true,
+"cat": "Media pizza"
+},
+"27": {
+"nombre": "Roquefort",
+"precio": 30400,
+"activo": true,
+"cat": "Pizzas"
+},
+"28": {
+"nombre": "Media Roquefort (1/2)",
+"precio": 15400,
+"activo": true,
+"cat": "Media pizza"
+},
+"29": {
+"nombre": "Premium",
+"precio": 40100,
+"activo": true,
+"cat": "Pizzas"
+},
+"30": {
+"nombre": "Media Premium (1/2)",
+"precio": 20300,
+"activo": true,
+"cat": "Media pizza"
+},
+"31": {
+"nombre": "Lomito al Verdeo",
+"precio": 37600,
+"activo": true,
+"cat": "Pizzas"
+},
+"32": {
+"nombre": "Media Lomito al Verdeo (1/2)",
+"precio": 19100,
+"activo": true,
+"cat": "Media pizza"
+},
+"33": {
+"nombre": "Crudo y Rucula",
+"precio": 41800,
+"activo": true,
+"cat": "Pizzas"
+},
+"34": {
+"nombre": "Media Crudo y Rúcula (1/2)",
+"precio": 21100,
+"activo": true,
+"cat": "Media pizza"
+},
+"35": {
+"nombre": "Carioca",
+"precio": 37000,
+"activo": true,
+"cat": "Pizzas"
+},
+"36": {
+"nombre": "Media Carioca (1/2)",
+"precio": 18700,
+"activo": true,
+"cat": "Media pizza"
+},
+"37": {
+"nombre": "Fugazza",
+"precio": 24400,
+"activo": true,
+"cat": "Pizzas"
+},
+"38": {
+"nombre": "Media Fugazza (1/2)",
+"precio": 12400,
+"activo": true,
+"cat": "Media pizza"
+},
+"39": {
+"nombre": "Fugazzeta",
+"precio": 28900,
+"activo": true,
+"cat": "Pizzas"
+},
+"40": {
+"nombre": "Media Fugazzeta (1/2)",
+"precio": 14700,
+"activo": true,
+"cat": "Media pizza"
+},
+"41": {
+"nombre": "Pizza Cancha",
+"precio": 19800,
+"activo": true,
+"cat": "Pizzas"
+},
+"42": {
+"nombre": "Media Cancha con Anchoas (1/2)",
+"precio": 10100,
+"activo": true,
+"cat": "Media pizza"
+},
+"43": {
+"nombre": "Napolitana",
+"precio": 30300,
+"activo": true,
+"cat": "Pizzas"
+},
+"44": {
+"nombre": "Media Napolitana (1/2)",
+"precio": 15400,
+"activo": true,
+"cat": "Media pizza"
+},
+"45": {
+"nombre": "Veggie",
+"precio": 38900,
+"activo": true,
+"cat": "Pizzas"
+},
+"46": {
+"nombre": "Media Veggie (1/2)",
+"precio": 19600,
+"activo": true,
+"cat": "Media pizza"
+},
+"47": {
+"nombre": "Capresse",
+"precio": 28900,
+"activo": true,
+"cat": "Pizzas"
+},
+"48": {
+"nombre": "Media Caprese (1/2)",
+"precio": 16100,
+"activo": true,
+"cat": "Media pizza"
+},
+"49": {
+"nombre": "Quatro Quesos",
+"precio": 38900,
+"activo": true,
+"cat": "Pizzas"
+},
+"50": {
+"nombre": "Media Cuatro Quesos (1/2)",
+"precio": 0,
+"activo": false,
+"cat": "Pizzas"
+},
+"51": {
+"nombre": "Panceta",
+"precio": 30400,
+"activo": true,
+"cat": "Pizzas"
+},
+"52": {
+"nombre": "Media Panceta (1/2)",
+"precio": 15400,
+"activo": true,
+"cat": "Media pizza"
+},
+"53": {
+"nombre": "Bomba Cheddar",
+"precio": 38900,
+"activo": true,
+"cat": "Pizzas"
+},
+"54": {
+"nombre": "Media Bomba Cheddar (1/2)",
+"precio": 19600,
+"activo": true,
+"cat": "Media pizza"
+},
+"55": {
+"nombre": "Combo 1 - 2 Porc. Muzza + Gaseosa 500cc",
+"precio": 9800,
+"activo": true,
+"cat": "Combos"
+},
+"56": {
+"nombre": "Combo 2 - 2 Porc. Muzza + 1/2 pinta",
+"precio": 9800,
+"activo": true,
+"cat": "Combos"
+},
+"57": {
+"nombre": "Rellena Clasica",
+"precio": 46600,
+"activo": true,
+"cat": "Pizzas Rellenas"
+},
+"58": {
+"nombre": "Rellena Extrema.",
+"precio": 53800,
+"activo": true,
+"cat": "Pizzas Rellenas"
+},
+"59": {
+"nombre": "Fugazzeta Rellena",
+"precio": 43500,
+"activo": true,
+"cat": "Pizzas Rellenas"
+},
+"60": {
+"nombre": "Pizza Vegana 1 (grande)",
+"precio": 27700,
+"activo": true,
+"cat": "Pizzas Veganas"
+},
+"61": {
+"nombre": "Media Vegana 1 (1/2)",
+"precio": 14100,
+"activo": true,
+"cat": "Pizzas Veganas"
+},
+"62": {
+"nombre": "Pizza Vegana 2 (grande)",
+"precio": 32400,
+"activo": true,
+"cat": "Pizzas Veganas"
+},
+"63": {
+"nombre": "Media Vegana 2 (1/2)",
+"precio": 16400,
+"activo": true,
+"cat": "Pizzas Veganas"
+},
+"64": {
+"nombre": "Pizza Vegana 3 (grande)",
+"precio": 29500,
+"activo": true,
+"cat": "Pizzas Veganas"
+},
+"65": {
+"nombre": "Media Vegana 3 (1/2)",
+"precio": 15000,
+"activo": true,
+"cat": "Pizzas Veganas"
+},
+"66": {
+"nombre": "Gaseosa 500 cc",
+"precio": 4500,
+"activo": false,
+"cat": "Bebidas Mesas"
+},
+"67": {
+"nombre": "Gaseosa 1.5 lt",
+"precio": 8000,
+"activo": false,
+"cat": "Bebidas Mesas"
+},
+"68": {
+"nombre": "Agua c/ sin gas 500 cc",
+"precio": 3600,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"69": {
+"nombre": "Agua c/ sin gas 1.5 L",
+"precio": 6100,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"70": {
+"nombre": "Jugo Cepita 200 cc",
+"precio": 2200,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"71": {
+"nombre": "Jugo Cepita 1.5 L",
+"precio": 8000,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"72": {
+"nombre": "Aquarius 500 cc",
+"precio": 4000,
+"activo": false,
+"cat": "Bebidas Mesas"
+},
+"73": {
+"nombre": "Aquarius 1.5 L",
+"precio": 7800,
+"activo": false,
+"cat": "Bebidas Mesas"
+},
+"74": {
+"nombre": "Monster 473 cc",
+"precio": 7500,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"75": {
+"nombre": "Gancia con Sprite",
+"precio": 9900,
+"activo": true,
+"cat": "Aperitivos"
+},
+"76": {
+"nombre": "Cinzano con Fernet",
+"precio": 9900,
+"activo": true,
+"cat": "Aperitivos"
+},
+"77": {
+"nombre": "Fernet con Coca",
+"precio": 9900,
+"activo": true,
+"cat": "Aperitivos"
+},
+"78": {
+"nombre": "Vino Santa Julia 750 cc",
+"precio": 13200,
+"activo": true,
+"cat": "Vinos"
+},
+"79": {
+"nombre": "Vino Cordero con piel de lobo malbec750 cc",
+"precio": 10600,
+"activo": true,
+"cat": "Vinos"
+},
+"80": {
+"nombre": "Quilmes Lata 473 cc",
+"precio": 3700,
+"activo": false,
+"cat": "Cervezas Mesa"
+},
+"81": {
+"nombre": "Brahma Lata 473 cc",
+"precio": 4100,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"82": {
+"nombre": "Patagonia Lata 473 cc",
+"precio": 6300,
+"activo": false,
+"cat": "Cervezas Mesa"
+},
+"83": {
+"nombre": "Patagonia Botella 730 cc",
+"precio": 9200,
+"activo": false,
+"cat": "Cervezas Mesa"
+},
+"84": {
+"nombre": "Andes Lata 473 cc",
+"precio": 4600,
+"activo": false,
+"cat": "Cervezas Mesa"
+},
+"85": {
+"nombre": "Stella Artois Lata 473 cc",
+"precio": 5700,
+"activo": false,
+"cat": "Cervezas Mesa"
+},
+"86": {
+"nombre": "Stella Artois Lata 710 cc",
+"precio": 9000,
+"activo": false,
+"cat": "Cervezas Mesa"
+},
+"87": {
+"nombre": "Budweiser Lata 473 cc",
+"precio": 4300,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"88": {
+"nombre": "Budweiser Lata 710 cc",
+"precio": 6500,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"89": {
+"nombre": "Corona Botella 330 cc",
+"precio": 5300,
+"activo": false,
+"cat": "Cervezas Mesa"
+},
+"90": {
+"nombre": "Honey (1/2 pinta)",
+"precio": 3800,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"91": {
+"nombre": "Honey (pinta)",
+"precio": 6600,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"92": {
+"nombre": "Honey (jarra)",
+"precio": 18100,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"93": {
+"nombre": "Stout (1/2 pinta)",
+"precio": 3800,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"94": {
+"nombre": "Stout (pinta)",
+"precio": 6600,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"95": {
+"nombre": "Stout (jarra)",
+"precio": 18100,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"96": {
+"nombre": "IPA (1/2 pinta)",
+"precio": 4200,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"97": {
+"nombre": "IPA (pinta)",
+"precio": 7700,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"98": {
+"nombre": "IPA (jarra)",
+"precio": 20900,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"99": {
+"nombre": "Scotch (1/2 pinta)",
+"precio": 3800,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"100": {
+"nombre": "Scotch (pinta)",
+"precio": 6600,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"101": {
+"nombre": "Scotch (jarra)",
+"precio": 18100,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"102": {
+"nombre": "Bon o Bon",
+"precio": 8200,
+"activo": false,
+"cat": "Postres"
+},
+"103": {
+"nombre": "Tiramisú",
+"precio": 8300,
+"activo": false,
+"cat": "Postres"
+},
+"104": {
+"nombre": "Chajá",
+"precio": 7800,
+"activo": false,
+"cat": "Postres"
+},
+"105": {
+"nombre": "Chocotorta",
+"precio": 8300,
+"activo": false,
+"cat": "Postres"
+},
+"106": {
+"nombre": "Oreo",
+"precio": 8300,
+"activo": false,
+"cat": "Postres"
+},
+"107": {
+"nombre": "Dulcebom (nutella)",
+"precio": 7600,
+"activo": false,
+"cat": "Postres"
+},
+"108": {
+"nombre": "Cheesecake",
+"precio": 0,
+"activo": false,
+"cat": "Postres"
+},
+"109": {
+"nombre": "Casatta",
+"precio": 4700,
+"activo": true,
+"cat": "Helados"
+},
+"110": {
+"nombre": "Almendrado",
+"precio": 5100,
+"activo": true,
+"cat": "Helados"
+},
+"111": {
+"nombre": "Bombon escocés",
+"precio": 5800,
+"activo": true,
+"cat": "Helados"
+},
+"112": {
+"nombre": "Media Quatro (1/2)",
+"precio": 19600,
+"activo": true,
+"cat": "Media pizza"
+},
+"113": {
+"nombre": "Agua c/s gas (llevar)",
+"precio": 2400,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"114": {
+"nombre": "Agua c/s gas 1,5 lt (llevar)",
+"precio": 4300,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"115": {
+"nombre": "Gaseosa x500 cc (llevar)",
+"precio": 2800,
+"activo": false,
+"cat": "Bebidas para llevar"
+},
+"116": {
+"nombre": "Gaseosa 1,5 lt (llevar)",
+"precio": 5100,
+"activo": false,
+"cat": "Bebidas para llevar"
+},
+"117": {
+"nombre": "Aquarius 500cc (llevar)",
+"precio": 2300,
+"activo": false,
+"cat": "Bebidas para llevar"
+},
+"118": {
+"nombre": "Aquarius 1,5lt (llevar)",
+"precio": 4900,
+"activo": false,
+"cat": "Bebidas para llevar"
+},
+"119": {
+"nombre": "Cepita 200cc (llevar)",
+"precio": 1600,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"120": {
+"nombre": "Cepita 1,5lt (llevar)",
+"precio": 5100,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"121": {
+"nombre": "Monster 473cc (llevar)",
+"precio": 4900,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"122": {
+"nombre": "Quilmes 473cc (llevar)",
+"precio": 2400,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"123": {
+"nombre": "Brahma 473cc (llevar)",
+"precio": 2800,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"124": {
+"nombre": "Pizza Caprese",
+"precio": 0,
+"activo": false,
+"cat": "Productos"
+},
+"125": {
+"nombre": "Crudo Y Rúcula",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"126": {
+"nombre": "Gaseosa 1,5",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"127": {
+"nombre": "Lomito Y Chimichurri",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"128": {
+"nombre": "Cerveza Andes Origen IPA Lata 473 mL",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"129": {
+"nombre": "Cerveza Andes Origen Negra 473Ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"130": {
+"nombre": "Cerveza Stella Artois Blanche 473Cc",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"131": {
+"nombre": "Cerveza Patagonia Sendero Sur Edicion Limitada",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"132": {
+"nombre": "Cerveza Patagonia 24.7 Session Ipa Lata 473ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"133": {
+"nombre": "Cerveza Patagonia Bohemian Pilsener Lata 473ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"134": {
+"nombre": "Cerveza Andes Origen Ipa Roja 473 mL",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"135": {
+"nombre": "Media Pizza Con Cebolla, Morrones, Palmitos Y Aceitunas",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"136": {
+"nombre": "Media Pizza Con Salsa De Tomates, Morrones, Palmitos Y Aceitunas",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"137": {
+"nombre": "Pizza con cebolla y morrones",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"138": {
+"nombre": "Pizza con cebolla, morrones, palmitos y aceitunas",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"139": {
+"nombre": "Pizza Con Salsa De Tomate, Morrones, Palmitos Y Aceitunas",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"140": {
+"nombre": "Muzzarella SIN TACC",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"141": {
+"nombre": "Muzza Y Jamón Sin TACC",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"142": {
+"nombre": "Roquefort SIN TACC",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"143": {
+"nombre": "Muzzarella, Queso Cheddar, Doritos, Salsa Picante Y Cebolla De Verdeo",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"144": {
+"nombre": "Pizza Del Mes",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"145": {
+"nombre": "Muzza, Mortadela Con Pistacho, Queso Crema Y Pistachos",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"146": {
+"nombre": "Hielo X 2kg",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"147": {
+"nombre": "Pizza Panceta + 2 latas Budweiser 473",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"148": {
+"nombre": "Pizza Muzza y Jamón + Gaseosa 1.5lt",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"149": {
+"nombre": "Pizza Muzzarella y Aceitunas + Gaseosa 1.5lt",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"150": {
+"nombre": "Pet 1lt Golden - Barone Brewing Co",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"151": {
+"nombre": "Muzzarella, queso Cheddar, Doritos y salsa picante",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"152": {
+"nombre": "Muzzarella, Berenjenas Al Escabeche Y Aceitunas Negras",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"153": {
+"nombre": "Muzzarella, jamón crudo, tomates deshidratados, rúcula y reggianito",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"154": {
+"nombre": "Muzzarella y Matambre arrollado casero",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"155": {
+"nombre": "Muzzarella, bondiola, morrones y aceitunas negras",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"156": {
+"nombre": "Coca-Cola",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"157": {
+"nombre": "Schweppes",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"158": {
+"nombre": "Fanta",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"159": {
+"nombre": "Coca-Cola Sin azucar",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"160": {
+"nombre": "Tónica",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"161": {
+"nombre": "Sprite",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"162": {
+"nombre": "Pomelo",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"163": {
+"nombre": "Naranja",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"164": {
+"nombre": "Manzana",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"165": {
+"nombre": "Limonada",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"166": {
+"nombre": "Pera",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"167": {
+"nombre": "Durazno",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"168": {
+"nombre": "Clásico - lata negra",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"169": {
+"nombre": "Ultra Paradise - lata verde",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"170": {
+"nombre": "Ultra sunrise - lata naranja",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"171": {
+"nombre": "Mango loco - lata celeste",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"172": {
+"nombre": "Producto Genérico",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"173": {
+"nombre": "Harina común",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"174": {
+"nombre": "Porcion Muzzarella",
+"precio": 3300,
+"activo": true,
+"cat": "Pizzas"
+},
+"175": {
+"nombre": "Media Palmitos (1/2 )",
+"precio": 19600,
+"activo": true,
+"cat": "Media pizza"
+},
+"176": {
+"nombre": "Budweiser 473 (llevar)",
+"precio": 2900,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"177": {
+"nombre": "Budweiser 710 (llevar)",
+"precio": 4100,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"178": {
+"nombre": "Andes 473cc (llevar)",
+"precio": 2800,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"179": {
+"nombre": "Andes 710cc (llevar)",
+"precio": 4200,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"180": {
+"nombre": "Stella 473cc (llevar)",
+"precio": 3800,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"181": {
+"nombre": "Stella 710cc (llevar)",
+"precio": 5500,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"182": {
+"nombre": "Corona 330cc (llevar)",
+"precio": 3500,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"183": {
+"nombre": "Puna Pilsner (llevar)",
+"precio": 3900,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"184": {
+"nombre": "Patagonia 730cc (llevar)",
+"precio": 6100,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"185": {
+"nombre": "PET Honey 1lt (llevar)",
+"precio": 7100,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"186": {
+"nombre": "PET IPA 1lt (llevar)",
+"precio": 8000,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"187": {
+"nombre": "Puna Playita (llevar)",
+"precio": 3900,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"188": {
+"nombre": "Anchoa",
+"precio": 900,
+"activo": true,
+"cat": "Adicional"
+},
+"189": {
+"nombre": "Aceitunas",
+"precio": 1800,
+"activo": true,
+"cat": "Adicional"
+},
+"190": {
+"nombre": "Refuerzo Muzzarella",
+"precio": 3300,
+"activo": true,
+"cat": "Adicional"
+},
+"191": {
+"nombre": "Refuerzo Jamón",
+"precio": 2800,
+"activo": true,
+"cat": "Adicional"
+},
+"192": {
+"nombre": "Refuerzo Morrones",
+"precio": 2800,
+"activo": true,
+"cat": "Adicional"
+},
+"193": {
+"nombre": "Refuerza Panceta",
+"precio": 3300,
+"activo": true,
+"cat": "Adicional"
+},
+"194": {
+"nombre": "Maní",
+"precio": 600,
+"activo": true,
+"cat": "Adicional"
+},
+"195": {
+"nombre": "Andes 710cc",
+"precio": 7200,
+"activo": false,
+"cat": "Cervezas Mesa"
+},
+"196": {
+"nombre": "Doritos 77g",
+"precio": 3900,
+"activo": true,
+"cat": "Snacks"
+},
+"197": {
+"nombre": "Pep Rueditas 74g",
+"precio": 2400,
+"activo": true,
+"cat": "Snacks"
+},
+"198": {
+"nombre": "Mani Pehuamar 75g",
+"precio": 2500,
+"activo": true,
+"cat": "Snacks"
+},
+"199": {
+"nombre": "Maniax 95g",
+"precio": 2800,
+"activo": true,
+"cat": "Snacks"
+},
+"200": {
+"nombre": "Palitos Queso 90g",
+"precio": 2700,
+"activo": true,
+"cat": "Snacks"
+},
+"201": {
+"nombre": "Pehuamar Matambre 80g",
+"precio": 2800,
+"activo": true,
+"cat": "Snacks"
+},
+"202": {
+"nombre": "Lays Flamin' Hot 70g",
+"precio": 3900,
+"activo": true,
+"cat": "Snacks"
+},
+"203": {
+"nombre": "Doritos Sweet chili",
+"precio": 3900,
+"activo": true,
+"cat": "Snacks"
+},
+"204": {
+"nombre": "Cheetos 85g",
+"precio": 3900,
+"activo": true,
+"cat": "Snacks"
+},
+"205": {
+"nombre": "Dinamita 82g",
+"precio": 3300,
+"activo": true,
+"cat": "Snacks"
+},
+"206": {
+"nombre": "3D 85g",
+"precio": 3900,
+"activo": true,
+"cat": "Snacks"
+},
+"207": {
+"nombre": "Lays 77/85g",
+"precio": 3900,
+"activo": true,
+"cat": "Snacks"
+},
+"208": {
+"nombre": "Acanaladas Pehuamar 125g",
+"precio": 4200,
+"activo": true,
+"cat": "Snacks"
+},
+"209": {
+"nombre": "Maicitos Pehuamar 125g",
+"precio": 4100,
+"activo": true,
+"cat": "Snacks"
+},
+"210": {
+"nombre": "Twistos 40g",
+"precio": 2500,
+"activo": true,
+"cat": "Snacks"
+},
+"211": {
+"nombre": "Muzza, lomo y chimichurri",
+"precio": 0,
+"activo": false,
+"cat": "Pizzas"
+},
+"212": {
+"nombre": "Media muzza, lomo y chimichurri",
+"precio": 0,
+"activo": false,
+"cat": "Media pizza"
+},
+"213": {
+"nombre": "MUZZA Y CANTIMPALO (SIN TACC)",
+"precio": 26200,
+"activo": true,
+"cat": "Sin Tacc"
+},
+"214": {
+"nombre": "MUZZA Y JAMON (S/TACC)",
+"precio": 26200,
+"activo": true,
+"cat": "Sin Tacc"
+},
+"215": {
+"nombre": "PROMO JUNTADA",
+"precio": 48000,
+"activo": true,
+"cat": "PROMOCION EXCLUSIVA"
+},
+"216": {
+"nombre": "PROMO EXPLOSIVA",
+"precio": 31100,
+"activo": true,
+"cat": "PROMOCION EXCLUSIVA"
+},
+"217": {
+"nombre": "PROMO CLASICA",
+"precio": 19700,
+"activo": true,
+"cat": "PROMOCION EXCLUSIVA"
+},
+"218": {
+"nombre": "PROMO PDM",
+"precio": 0,
+"activo": false,
+"cat": "PROMOCION EXCLUSIVA"
+},
+"219": {
+"nombre": "JUEVES PANCETA 20%",
+"precio": 20100,
+"activo": false,
+"cat": "PROMOCION EXCLUSIVA"
+},
+"220": {
+"nombre": "SABADO CANTI 20%",
+"precio": 19500,
+"activo": false,
+"cat": "PROMOCION EXCLUSIVA"
+},
+"221": {
+"nombre": "DOMINGO PDM 20%",
+"precio": 0,
+"activo": false,
+"cat": "PROMOCION EXCLUSIVA"
+},
+"222": {
+"nombre": "CUATRO QUESOS (S/TACC)",
+"precio": 23800,
+"activo": false,
+"cat": "Sin Tacc"
+},
+"223": {
+"nombre": "LATA COCA 354 (llevar)",
+"precio": 2800,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"224": {
+"nombre": "Almuerzo",
+"precio": 1,
+"activo": true,
+"cat": "Mesa"
+},
+"225": {
+"nombre": "2 porciones pizza Muzarella + Aquarius 500cc -",
+"precio": 6200,
+"activo": true,
+"cat": "Productos"
+},
+"226": {
+"nombre": "1/2 Pizza Especial + gaseosa 500cc",
+"precio": 13600,
+"activo": true,
+"cat": "Productos"
+},
+"228": {
+"nombre": "Harina Integral",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"229": {
+"nombre": "Cena",
+"precio": 0,
+"activo": true,
+"cat": "Mesa"
+},
+"230": {
+"nombre": "Puna Kamikase (llevar)",
+"precio": 3900,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"231": {
+"nombre": "Caprese",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"232": {
+"nombre": "Pizza Cancha Con Anchoas Grande",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"233": {
+"nombre": "Fugazzeta Rellena Grande",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"234": {
+"nombre": "Rellena Clásica",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"235": {
+"nombre": "Carioca Grande",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"236": {
+"nombre": "Gaseosa 500cc",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"237": {
+"nombre": "Muzzarella, Lomito Ahumado Y Chimichurri",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"238": {
+"nombre": "Media Mega Muzza",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"239": {
+"nombre": "Media Pizza Veggie",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"240": {
+"nombre": "Media Pizza Capresse",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"241": {
+"nombre": "Media Pizza Lomito Al Verdeo",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"242": {
+"nombre": "Media Pizza Crudo Y Rúcula",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"243": {
+"nombre": "Media Pizza Carioca",
+"precio": 15400,
+"activo": false,
+"cat": "Productos"
+},
+"244": {
+"nombre": "Pizza Veggie",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"245": {
+"nombre": "Cerveza Andes Origen Rubia Lata 473 ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"246": {
+"nombre": "Cerveza Budweiser Lata 473Ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"247": {
+"nombre": "Brahma Dorada Lata 473Ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"248": {
+"nombre": "Cerveza quilmes clásica 473 ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"249": {
+"nombre": "Cerveza Stella Artois 473 ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"250": {
+"nombre": "Media Pizza Cantimpalo",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"251": {
+"nombre": "Media Pizza Roquefort",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"252": {
+"nombre": "Media Pizza Premium",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"253": {
+"nombre": "Media Pizza Palmitos",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"254": {
+"nombre": "Media Pizza Hawaiana",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"255": {
+"nombre": "Media Pizza Panceta",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"256": {
+"nombre": "Media Pizza Pepperoni",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"257": {
+"nombre": "Media Pizza Napolitana",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"258": {
+"nombre": "Media Pizza Quatro Quesos",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"259": {
+"nombre": "Media Pizza Bomba Cheddar",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"260": {
+"nombre": "Media Pizza Bomba Roque",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"261": {
+"nombre": "Pizza fugazza, sin Muzzarella",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"262": {
+"nombre": "Pizza fugazzeta",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"263": {
+"nombre": "Pizza con cantimpalo",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"264": {
+"nombre": "Pizza con roquefort",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"265": {
+"nombre": "Pizza premium",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"266": {
+"nombre": "Pizza con palmitos",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"267": {
+"nombre": "Pizza Hawaiana",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"268": {
+"nombre": "Pizza con panceta",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"269": {
+"nombre": "Pizza con pepperoni",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"270": {
+"nombre": "Pizza napolitana",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"271": {
+"nombre": "Pizza quatro quesos",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"272": {
+"nombre": "Pizza bomba cheddar",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"273": {
+"nombre": "Pizza bomba roque",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"274": {
+"nombre": "Media Pizza Con Cebolla Y Morrones",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"275": {
+"nombre": "Media Pizza De Muzzarella",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"276": {
+"nombre": "Media Pizza Con Muzzarella Y Aceitunas",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"277": {
+"nombre": "Media Pizza Con Muzzarella Y Jamón",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"278": {
+"nombre": "Media Pizza Con Muzzarella Y Morrones",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"279": {
+"nombre": "Media Muzzarella Y Anchoas",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"280": {
+"nombre": "Media Pizza Especial",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"281": {
+"nombre": "Media Pizza Super Especial",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"282": {
+"nombre": "Pizza con muzzarella grande",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"283": {
+"nombre": "Pizza con muzzarella y aceitunas grande",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"284": {
+"nombre": "Muzzarella y jamón grande",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"285": {
+"nombre": "Pizza con muzzarella y morrones grande",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"286": {
+"nombre": "Pizza con muzzarella y anchoas grande",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"287": {
+"nombre": "Especial grande -",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"288": {
+"nombre": "Super",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"289": {
+"nombre": "Aquarius1.5lt",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"290": {
+"nombre": "Aquarius 500cc",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"291": {
+"nombre": "Agua mineral 500ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"292": {
+"nombre": "Rellena Extrema",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"293": {
+"nombre": "Cepita 1, 5lt",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"294": {
+"nombre": "Postre Chajá",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"295": {
+"nombre": "Postre Chocotorta",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"296": {
+"nombre": "Postre Óreo",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"297": {
+"nombre": "Chessecake Frutos Rojos",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"298": {
+"nombre": "Postre Bon o Bon",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"299": {
+"nombre": "Postre Dulcebom Nutella",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"300": {
+"nombre": "Monster Energy 473cc",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"301": {
+"nombre": "Pet 1lt. Honey - Barone Brewing co",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"302": {
+"nombre": "Pet 1lt. Ipa - Barone Brewing co",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"303": {
+"nombre": "Postre Tiramisú",
+"precio": 8100,
+"activo": true,
+"cat": "Productos"
+},
+"304": {
+"nombre": "Mega Muzza",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"305": {
+"nombre": "Pizza Lomito al verdeo",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"306": {
+"nombre": "2 Porciones pizza Muzzarella + Aquarius 500cc",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"307": {
+"nombre": "Pet 1lt Scotch - Barone",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"308": {
+"nombre": "Media Muzzarella",
+"precio": 0,
+"activo": false,
+"cat": "Media pizza"
+},
+"309": {
+"nombre": "Corona 710cc (llevar)",
+"precio": 6000,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"310": {
+"nombre": "Corona 710cc (mesa)",
+"precio": 8700,
+"activo": false,
+"cat": "Cervezas Mesa"
+},
+"311": {
+"nombre": "Limón",
+"precio": 600,
+"activo": true,
+"cat": "Adicional"
+},
+"313": {
+"nombre": "PROPINA",
+"precio": 0,
+"activo": true,
+"cat": "Mesa"
+},
+"314": {
+"nombre": "Gancia sin alcohol 473cc",
+"precio": 3900,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"315": {
+"nombre": "EXPRESS ( LISTA PARA COCINAR)",
+"precio": 0,
+"activo": true,
+"cat": "Adicional"
+},
+"317": {
+"nombre": "Cancha con anchoas",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"318": {
+"nombre": "Media veggie",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"319": {
+"nombre": "Media capresse",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"320": {
+"nombre": "Media lomito al verdeo",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"321": {
+"nombre": "Media crudo y rúcula",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"322": {
+"nombre": "Media carioca",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"323": {
+"nombre": "Andes origen rubia lata 473 ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"324": {
+"nombre": "Andes origen ipa lata 473 ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"325": {
+"nombre": "Cerveza andes negra 473ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"326": {
+"nombre": "Brahma lata 473ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"327": {
+"nombre": "Cerv patagonia 24.7 lata 473ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"328": {
+"nombre": "Andes origen ipa roja 473 ml",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"329": {
+"nombre": "Media cantimpalo",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"330": {
+"nombre": "Media roquefort",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"331": {
+"nombre": "Media premium",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"332": {
+"nombre": "Media palmitos",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"333": {
+"nombre": "Media hawaiana",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"334": {
+"nombre": "Media panceta",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"335": {
+"nombre": "Media pepperoni",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"336": {
+"nombre": "Media napolitana",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"337": {
+"nombre": "Media quatro quesos",
+"precio": 0,
+"activo": false,
+"cat": "Productos"
+},
+"338": {
+"nombre": "Media bomba cheddar",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"339": {
+"nombre": "Media bomba roque",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"340": {
+"nombre": "Fugazza (sin muzzarella)",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"341": {
+"nombre": "Media vegana 1",
+"precio": 0,
+"activo": false,
+"cat": "Productos"
+},
+"342": {
+"nombre": "Media vegana 2",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"343": {
+"nombre": "Media vegana 3",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"344": {
+"nombre": "Vegana 1",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"345": {
+"nombre": "Vegana 2",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"346": {
+"nombre": "Vegana 3",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"347": {
+"nombre": "Media muzzarella y aceitunas",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"348": {
+"nombre": "Media muzzarella y jamón",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"349": {
+"nombre": "Media muzzarella y morrones",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"350": {
+"nombre": "Media especial",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"351": {
+"nombre": "Media super especial",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"352": {
+"nombre": "Muzarella y aceitunas",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"353": {
+"nombre": "Super especial",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"354": {
+"nombre": "Pizza Panceta + 2 Andes Origen 473cc",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"355": {
+"nombre": "Pet 1lt. honey - barone",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"356": {
+"nombre": "Pet 1lt golden - barone",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"357": {
+"nombre": "Pet 1lt. ipa - barone",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"358": {
+"nombre": "Media fugazza",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"359": {
+"nombre": "Media fugazzeta",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"360": {
+"nombre": "2 Porciones Muzza + Aquarius 500",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"361": {
+"nombre": "1/2 Pizza Muzzarella",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"362": {
+"nombre": "1/2 Pizza Muzzarella y Jamón + Gaseosa 500cc",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"363": {
+"nombre": "1/2 Pizza Muzzarella y Jamón + Gaseosa",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"364": {
+"nombre": "Pizza panceta + 2 Brahama",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"365": {
+"nombre": "PROMO MUZZA NOCHE DE VM",
+"precio": 15800,
+"activo": false,
+"cat": "PROMOCION EXCLUSIVA"
+},
+"366": {
+"nombre": "PIZZA DEL MES.",
+"precio": 0,
+"activo": false,
+"cat": "Pizzas"
+},
+"367": {
+"nombre": "MEDIA PIZZA DEL MES",
+"precio": 0,
+"activo": false,
+"cat": "Media pizza"
+},
+"368": {
+"nombre": "ENVIO",
+"precio": 2000,
+"activo": true,
+"cat": "Adicional"
+},
+"369": {
+"nombre": "PROMO 22",
+"precio": 22000,
+"activo": false,
+"cat": "PROMOCION EXCLUSIVA"
+},
+"370": {
+"nombre": "Sandwich Premium",
+"precio": 21000,
+"activo": false,
+"cat": "PROMOCION EXCLUSIVA"
+},
+"371": {
+"nombre": "Sandwich Clasico",
+"precio": 18900,
+"activo": false,
+"cat": "PROMOCION EXCLUSIVA"
+},
+"372": {
+"nombre": "Puna Pomelito (llevar)",
+"precio": 4800,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"373": {
+"nombre": "Puna Moka (llevar)",
+"precio": 4300,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"374": {
+"nombre": "Puna West Coast (llevar)",
+"precio": 5300,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"375": {
+"nombre": "Sandwich Tomasito",
+"precio": 26300,
+"activo": true,
+"cat": "SANDWICHES"
+},
+"376": {
+"nombre": "Sandwich Premium.",
+"precio": 0,
+"activo": true,
+"cat": "Productos"
+},
+"377": {
+"nombre": "SALSA GOLF",
+"precio": 900,
+"activo": true,
+"cat": "Adicional"
+},
+"378": {
+"nombre": "ACEITE DE OLIVA",
+"precio": 0,
+"activo": true,
+"cat": "Adicional"
+},
+"379": {
+"nombre": "ACEITE DE AJO",
+"precio": 0,
+"activo": true,
+"cat": "Adicional"
+},
+"380": {
+"nombre": "PASTA DE ACEITUNAS",
+"precio": 0,
+"activo": true,
+"cat": "Adicional"
+},
+"381": {
+"nombre": "Aceite de ajo.",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"382": {
+"nombre": "RÚCULA",
+"precio": 0,
+"activo": true,
+"cat": "Adicional"
+},
+"383": {
+"nombre": "HONEY 500cc",
+"precio": 3700,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"384": {
+"nombre": "IPA PORRON 500cc",
+"precio": 3700,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"385": {
+"nombre": "HONEY PORRON 500cc",
+"precio": 3500,
+"activo": false,
+"cat": "Cervezas para llevar"
+},
+"386": {
+"nombre": "RÚCULA.",
+"precio": 0,
+"activo": true,
+"cat": "Opcionales"
+},
+"387": {
+"nombre": "MAYONESA",
+"precio": 0,
+"activo": true,
+"cat": "Adicional"
+},
+"388": {
+"nombre": "Sandwich Primavera",
+"precio": 23000,
+"activo": true,
+"cat": "SANDWICHES"
+},
+"389": {
+"nombre": "HUEVO",
+"precio": 0,
+"activo": true,
+"cat": "Adicional"
+},
+"390": {
+"nombre": "Sandwich integral",
+"precio": 29600,
+"activo": true,
+"cat": "SANDWICHES"
+},
+"391": {
+"nombre": "SALSA TOMASITO",
+"precio": 0,
+"activo": true,
+"cat": "Adicional"
+},
+"392": {
+"nombre": "Doritos Pizza 74g",
+"precio": 3900,
+"activo": true,
+"cat": "Snacks"
+},
+"393": {
+"nombre": "Vino Las Perdices malbec 750cc",
+"precio": 18000,
+"activo": true,
+"cat": "Vinos"
+},
+"394": {
+"nombre": "Opcional Genérico",
+"precio": 0,
+"activo": true,
+"cat": "SANDWICHES"
+},
+"395": {
+"nombre": "Gancia Sin Alcohol",
+"precio": 8500,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"396": {
+"nombre": "Lata Gancia s/ Alcohol 473cc(LLEVAR)",
+"precio": 3900,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"397": {
+"nombre": "Coca Cola 500 cc",
+"precio": 5000,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"398": {
+"nombre": "Coca Cola sin azúcar 500 cc",
+"precio": 5000,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"399": {
+"nombre": "Sprite 500 cc",
+"precio": 5000,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"400": {
+"nombre": "Sprite sin azúcar 500 cc",
+"precio": 5000,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"401": {
+"nombre": "Fanta naranja 500 cc",
+"precio": 5000,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"402": {
+"nombre": "Schweppes pomelo 500 cc",
+"precio": 5000,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"403": {
+"nombre": "Schweppes tónica 500 cc",
+"precio": 5000,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"404": {
+"nombre": "Coca Cola 1.5 L",
+"precio": 8800,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"405": {
+"nombre": "Coca Cola sin azúcar 1.5 L",
+"precio": 8800,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"406": {
+"nombre": "Sprite 1 litro",
+"precio": 7700,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"407": {
+"nombre": "Sprite sin azúcar 1.5 L",
+"precio": 8800,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"408": {
+"nombre": "Fanta naranja 1.5 L",
+"precio": 8800,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"409": {
+"nombre": "Schweppes pomelo 1.5 L",
+"precio": 8800,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"410": {
+"nombre": "Schweppes tónica 1.5 L",
+"precio": 8800,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"411": {
+"nombre": "Aquarius Pomelo 500 cc",
+"precio": 4400,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"412": {
+"nombre": "Aquarius Pera 500 cc",
+"precio": 4400,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"413": {
+"nombre": "Aquarius Naranja 500 cc",
+"precio": 4400,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"414": {
+"nombre": "Aquarius Limonada 500 cc",
+"precio": 4400,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"415": {
+"nombre": "Aquarius Uva verde 500 cc",
+"precio": 4400,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"416": {
+"nombre": "Aquarius Manzana 500 cc",
+"precio": 4400,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"417": {
+"nombre": "Aquarius Frutos rojos 500 cc",
+"precio": 4400,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"418": {
+"nombre": "Aquarius Pomelo 1.5 L",
+"precio": 8600,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"419": {
+"nombre": "Aquarius Pera 1.5 L",
+"precio": 8600,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"420": {
+"nombre": "Aquarius Naranja 1.5 L",
+"precio": 8600,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"421": {
+"nombre": "Aquarius Limonada 1.5 L",
+"precio": 8600,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"422": {
+"nombre": "Aquarius Uva verde 1.5 L",
+"precio": 8600,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"423": {
+"nombre": "Aquarius Manzana 1.5 L",
+"precio": 8600,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"424": {
+"nombre": "Aquarius Frutos rojos 1.5 L",
+"precio": 8600,
+"activo": true,
+"cat": "Bebidas Mesas"
+},
+"425": {
+"nombre": "Coca Cola 500 cc (llevar)",
+"precio": 3100,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"426": {
+"nombre": "Coca Cola sin azúcar 500 cc (llevar)",
+"precio": 3100,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"427": {
+"nombre": "Sprite 500 cc (llevar)",
+"precio": 3100,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"428": {
+"nombre": "Sprite sin azúcar 500 cc (llevar)",
+"precio": 3100,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"429": {
+"nombre": "Fanta naranja 500 cc (llevar)",
+"precio": 3100,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"430": {
+"nombre": "Schweppes pomelo 500 cc (llevar)",
+"precio": 3100,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"431": {
+"nombre": "Schweppes tónica 330 cc (llevar)",
+"precio": 3100,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"432": {
+"nombre": "Coca Cola 1.5 L (llevar)",
+"precio": 5700,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"433": {
+"nombre": "Coca Cola sin azúcar 1.5 L (llevar)",
+"precio": 5700,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"434": {
+"nombre": "Sprite 1 litro (llevar)",
+"precio": 5000,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"435": {
+"nombre": "Sprite sin azúcar 1.5 L (llevar)",
+"precio": 5700,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"436": {
+"nombre": "Fanta naranja 1.5 L (llevar)",
+"precio": 5700,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"437": {
+"nombre": "Schweppes pomelo 1.5 L (llevar)",
+"precio": 5700,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"438": {
+"nombre": "Schweppes tónica 1.5 L (llevar)",
+"precio": 5700,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"439": {
+"nombre": "Aquarius Pomelo 500 cc (llevar)",
+"precio": 2600,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"440": {
+"nombre": "Aquarius Pera 500 cc (llevar)",
+"precio": 2600,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"441": {
+"nombre": "Aquarius Naranja 500 cc (llevar)",
+"precio": 2600,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"442": {
+"nombre": "Aquarius Limonada 500 cc (llevar)",
+"precio": 2600,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"443": {
+"nombre": "Aquarius Uva verde 500 cc (llevar)",
+"precio": 2600,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"444": {
+"nombre": "Aquarius Manzana 500 cc (llevar)",
+"precio": 2600,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"445": {
+"nombre": "Aquarius Frutos rojos 500 cc (llevar)",
+"precio": 2600,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"446": {
+"nombre": "Aquarius Pomelo 1.5 L (llevar)",
+"precio": 5400,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"447": {
+"nombre": "Aquarius Pera 1.5 L (llevar)",
+"precio": 5400,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"448": {
+"nombre": "Aquarius Naranja 1.5 L (llevar)",
+"precio": 5400,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"449": {
+"nombre": "Aquarius Limonada 1.5 L (llevar)",
+"precio": 5400,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"450": {
+"nombre": "Aquarius Uva verde 1.5 L (llevar)",
+"precio": 5400,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"451": {
+"nombre": "Aquarius Manzana 1.5 L (llevar)",
+"precio": 5400,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"452": {
+"nombre": "Aquarius Frutos rojos 1.5 L (llevar)",
+"precio": 5400,
+"activo": true,
+"cat": "Bebidas para llevar"
+},
+"453": {
+"nombre": "Quilmes Clásica Lata 473 cc",
+"precio": 4100,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"454": {
+"nombre": "Quilmes IPA Lata 473 cc",
+"precio": 4100,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"455": {
+"nombre": "Quilmes Stout Lata 473 cc",
+"precio": 4100,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"456": {
+"nombre": "Andes Clásica Lata 473 cc",
+"precio": 5100,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"457": {
+"nombre": "Andes Amber Lata 473 cc",
+"precio": 5100,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"458": {
+"nombre": "Andes IPA Lata 473 cc",
+"precio": 5100,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"459": {
+"nombre": "Andes Stout Lata 473 cc",
+"precio": 5100,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"460": {
+"nombre": "Andes Clásica 710cc",
+"precio": 8000,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"464": {
+"nombre": "Stella Artois Clásica Lata 473 cc",
+"precio": 6300,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"465": {
+"nombre": "Stella Artois Sin Alcohol Lata 473 cc",
+"precio": 6300,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"466": {
+"nombre": "Stella Artois Gold Lata 473 cc",
+"precio": 6300,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"468": {
+"nombre": "Stella Artois Clásica Lata 710 cc",
+"precio": 9900,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"472": {
+"nombre": "Corona Común Botella 330 cc",
+"precio": 5900,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"473": {
+"nombre": "Corona Sin Alcohol Botella 330 cc",
+"precio": 5900,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"474": {
+"nombre": "Corona Común 710cc (mesa)",
+"precio": 9600,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"479": {
+"nombre": "Patagonia Vera IPA Botella 730 cc",
+"precio": 10200,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"480": {
+"nombre": "Patagonia 24.7 Botella 730 cc",
+"precio": 10200,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"481": {
+"nombre": "Patagonia Amber Botella 730 cc",
+"precio": 10200,
+"activo": true,
+"cat": "Cervezas Mesa"
+},
+"482": {
+"nombre": "Quilmes Clásica 473cc (llevar)",
+"precio": 2700,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"483": {
+"nombre": "Quilmes IPA 473cc (llevar)",
+"precio": 2700,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"484": {
+"nombre": "Quilmes Stout 473cc (llevar)",
+"precio": 2700,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"485": {
+"nombre": "Andes Clásica 473cc (llevar)",
+"precio": 3100,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"486": {
+"nombre": "Andes Amber 473cc (llevar)",
+"precio": 3100,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"487": {
+"nombre": "Andes IPA 473cc (llevar)",
+"precio": 3100,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"488": {
+"nombre": "Andes Stout 473cc (llevar)",
+"precio": 3100,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"489": {
+"nombre": "Stella Clásica 473cc (llevar)",
+"precio": 4200,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"490": {
+"nombre": "Stella Sin Alcohol 473cc (llevar)",
+"precio": 4200,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"491": {
+"nombre": "Stella Gold 473cc (llevar)",
+"precio": 4200,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"492": {
+"nombre": "Stella Noire 473cc (llevar)",
+"precio": 4200,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"493": {
+"nombre": "Stella Clásica 710cc (llevar)",
+"precio": 6100,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"494": {
+"nombre": "Stella Sin Alcohol 710cc (llevar)",
+"precio": 6100,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"495": {
+"nombre": "Stella Gold 710cc (llevar)",
+"precio": 6100,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"496": {
+"nombre": "Stella Noire 710cc (llevar)",
+"precio": 6100,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"497": {
+"nombre": "Corona Común 330cc (llevar)",
+"precio": 3900,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"498": {
+"nombre": "Corona Sin Alcohol 330cc (llevar)",
+"precio": 3900,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"499": {
+"nombre": "Corona Común 710cc (llevar)",
+"precio": 6600,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"500": {
+"nombre": "Corona Sin Alcohol 710cc (llevar)",
+"precio": 6600,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"501": {
+"nombre": "Patagonia Vera IPA 730cc (llevar)",
+"precio": 6800,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"502": {
+"nombre": "Patagonia Bohemian 730cc (llevar)",
+"precio": 6800,
+"activo": true,
+"cat": "Cervezas para llevar"
+},
+"503": {
+"nombre": "Patagonia Amber 730cc (llevar)",
+"precio": 6800,
+"activo": true,
+"cat": "Cervezas para llevar"
+}
+}
