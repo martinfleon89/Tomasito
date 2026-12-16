@@ -1,5 +1,5 @@
 """Lee los precios de Fudo (Washington) y actualiza catalogo.csv, index.html y precios.json."""
-import csv, io, json, os, re, sys, urllib.request
+import urllib.error, csv, io, json, os, re, sys, urllib.request
 
 API = "https://api.fu.do/v1alpha1"
 
@@ -28,11 +28,18 @@ def req(url, data=None, token=None):
     if token:
         h["Authorization"] = "Bearer " + token
     r = urllib.request.Request(url, data=json.dumps(data).encode() if data else None, headers=h)
-    with urllib.request.urlopen(r, timeout=60) as f:
-        return json.load(f)
+    try:
+        with urllib.request.urlopen(r, timeout=60) as f:
+            return json.load(f)
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Error {e.code} en {url.split('?')[0]}: {e.read().decode()[:500]}")
 
 
 def productos():
+    for k in ("FUDO_API_KEY", "FUDO_API_SECRET"):
+        v = os.environ.get(k, "").strip()
+        print(f"{k}: {'cargado (' + str(len(v)) + ' caracteres)' if v else 'VACÍO - falta cargar el secreto'}")
+        os.environ[k] = v
     tok = req("https://auth.fu.do/api", {"apiKey": os.environ["FUDO_API_KEY"],
                                          "apiSecret": os.environ["FUDO_API_SECRET"]})["token"]
     out, page = {}, 1
