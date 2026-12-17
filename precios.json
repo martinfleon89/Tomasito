@@ -1328,7 +1328,7 @@
 "222": {
 "nombre": "CUATRO QUESOS (S/TACC)",
 "precio": 23800,
-"activo": false,
+"activo": true,
 "cat": "Sin Tacc"
 },
 "223": {
@@ -1872,7 +1872,7 @@
 "cat": "Bebidas para llevar"
 },
 "315": {
-"nombre": "EXPRESS ( LISTA PARA COCINAR)",
+"nombre": "Pizza Express (lista para cocinar)",
 "precio": 0,
 "activo": true,
 "cat": "Adicional"
@@ -2774,7 +2774,7 @@
 "473": {
 "nombre": "Corona Sin Alcohol Botella 330 cc",
 "precio": 5900,
-"activo": true,
+"activo": false,
 "cat": "Cervezas Mesa"
 },
 "474": {
