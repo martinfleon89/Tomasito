@@ -1,0 +1,15 @@
+name: Explorar modificadores de Fudo
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Listar
+        env:
+          FUDO_API_KEY: ${{ secrets.FUDO_API_KEY }}
+          FUDO_API_SECRET: ${{ secrets.FUDO_API_SECRET }}
+        run: python scripts/explorar_fudo.py
