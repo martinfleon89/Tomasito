@@ -13,7 +13,7 @@ WEB = {
     "Panceta": (51, 52), "Bomba Cheddar": (53, 54), "Bomba Roque": (25, 26),
     "Roquefort": (27, 28), "Premium": (29, 30), "Lomito al verdeo": (31, 32),
     "Crudo y rúcula": (33, 34), "Carioca": (35, 36), "Fugazza": (37, 38),
-    "Fugazzeta": (39, 40), "Cancha": (41, 42), "Pizza del Mes": (366, 367),
+    "Fugazzeta": (39, 40), "Cancha": (41, 42),
     "Porción de muzzarella": (174, None),
     "Rellena clásica": (57, None), "Rellena Extrema": (58, None), "Fugazzeta rellena": (59, None),
     "Sándwich Tomasito": (375, None), "Sándwich Primavera": (388, None), "Sándwich integral": (390, None),
@@ -92,6 +92,17 @@ def main():
         return nuevo
     ini = html.index("var C={"); fin = html.index("};", ini)
     html = html[:ini] + re.sub(r'\["([^"]+)",\d+(?:,\d+)?\]', fix, html[ini:fin]) + html[fin:]
+    # Pizza del Mes (IDs Fudo 366 entera / 367 media): activa y precios desde Fudo
+    m = re.search(r"var PDM=\{activa:(true|false),(.*?)precio:\d+,media:\d+\};", html)
+    if m:
+        e, md = P.get(366), P.get(367)
+        act = bool(e and e["activo"] and e["precio"] > 0)
+        pe = e["precio"] if act else 0
+        pm = md["precio"] if act and md and md["activo"] and md["precio"] > 0 else 0
+        nuevo = f"var PDM={{activa:{'true' if act else 'false'},{m.group(2)}precio:{pe},media:{pm}}};"
+        if nuevo != m.group(0):
+            cambios.append(f"Web Pizza del Mes: activa={act} {pe}/{pm}")
+            html = html.replace(m.group(0), nuevo)
     open("index.html", "w", encoding="utf-8").write(html)
 
     # 3) precios.json (para el artefacto Empleados)
