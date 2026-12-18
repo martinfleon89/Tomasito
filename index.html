@@ -198,7 +198,7 @@ footer small{display:block;font-size:14px;margin-top:10px;opacity:.7}
 </div></section>
 </main>
 
-<footer><img src="logo.png" alt="" width="84" height="84" onerror="this.remove()">Pizzería Tomasito® · Bahía Blanca · <a href="https://www.instagram.com/pizzeriatomasito">@pizzeriatomasito</a>
+<footer><img src="logo.png" alt="" width="84" height="84" onerror="this.remove()">Pizzería Tomasito® · Bahía Blanca · <a href="https://www.instagram.com/pizzeriatomasito">@pizzeriatomasito</a><br><a href="https://www.google.com/maps/search/?api=1&query=Washington+486+Bah%C3%ADa+Blanca">Washington 486 (Villa Mitre)</a> · <a href="tel:+542915111243">291 511 1243</a><br><a href="https://www.google.com/maps/search/?api=1&query=14+de+Julio+4201+Bah%C3%ADa+Blanca">14 de Julio 4201 (Patagonia)</a> · <a href="tel:+542914272721">291 427 2721</a>
 <small>Direcciones: <a href="https://www.argentina.gob.ar/georef">Servicio Georef – argentina.gob.ar/georef</a> · Mapa: © OpenStreetMap</small></footer>
 
 <div class="dock"><a class="btn" href="https://menu.fu.do/pizzer%C3%ADatomasito">Pedir Washington</a><a class="btn alt" href="https://menu.fu.do/pizzeriatomasitopatagonia">Pedir 14 de Julio</a></div>
@@ -219,7 +219,7 @@ var d=(t.d+1)%7;if(d===1)return{o:0,t:"Cerrado · abre el martes a las "+fm(l.h[
 function botones(l){return '<a class="btn" href="'+l.fudo+'">Pedir</a>'+(l.py?'<a class="btn alt" href="'+l.py+'">PedidosYa</a>':'')+(l.rp?'<a class="btn alt" href="'+l.rp+'">Rappi</a>':'')+'<a class="btn alt" href="https://wa.me/'+l.wa+'">WhatsApp</a>'}
 var lh="",hs="",MQ=["Washington+486","14+de+Julio+4201"];
 L0.forEach(function(l,k){var s=st(l);hs+='<span class="pill'+(s.o?' on':'')+'">'+l.n.split(" ")[0]+" "+l.n.split(" ")[1]+": "+s.t+"</span>";
-lh+='<div class="card"><h3>'+l.n+'</h3><p class="mut" style="margin:0 0 10px">'+l.z+'</p><span class="pill'+(s.o?' on':'')+'">'+s.t+'</span><p>'+l.ht+'<br>Lunes cerrado</p>'+botones(l)+'<a class="btn alt" href="https://www.google.com/maps/search/?api=1&query='+MQ[k]+'+Bah%C3%ADa+Blanca">Mapa</a></div>'});
+lh+='<div class="card"><h3>'+l.n+'</h3><p class="mut" style="margin:0 0 10px">'+l.z+', Bahía Blanca · <a href="tel:+54'+l.tel.replace(/ /g,'')+'">'+l.tel+'</a></p><span class="pill'+(s.o?' on':'')+'">'+s.t+'</span><p>'+l.ht+'<br>Lunes cerrado</p>'+botones(l)+'<a class="btn alt" href="https://www.google.com/maps/search/?api=1&query='+MQ[k]+'+Bah%C3%ADa+Blanca">Mapa</a></div>'});
 document.getElementById("locals").innerHTML=lh;document.getElementById("heroStatus").innerHTML=hs;
 var $=function(n){return"$"+n.toLocaleString("es-AR")};
 var C={
