@@ -278,6 +278,20 @@ if(window.L&&L.map){
  mapa.on("click",function(e){resolver(e.latlng.lat,e.latlng.lng,"El punto que marcaste")});
  L0.forEach(function(l){fetch(GEOREF+new URLSearchParams({direccion:l.n,provincia:"Buenos Aires",departamento:"Bahía Blanca",max:"1"})).then(function(r){return r.json()}).then(function(j){var u=j.direcciones&&j.direcciones[0]&&j.direcciones[0].ubicacion;if(u&&u.lat!=null){l.pos=[u.lat,u.lon];L.circleMarker(l.pos,{radius:8,color:"#fff",weight:2,fillColor:l.color,fillOpacity:1}).addTo(mapa).bindTooltip("Tomasito "+l.n)}}).catch(function(){})});
 }else{document.getElementById("zmap").hidden=true}
+var ruta=null,rutaPin=null;
+function recorrido(l,p,retiro){
+ if(!mapa||!l.pos)return;
+ if(ruta){ruta.remove();ruta=null}
+ var o=retiro?p:l.pos,d=retiro?l.pos:p,col=l.color||"#cf0a2c";
+ var info=function(t){var r=document.getElementById("zres"),x=document.getElementById("zruta");if(!x){x=document.createElement("p");x.id="zruta";x.style.cssText="font-size:18px;margin:10px 0 0";r.appendChild(x)}x.innerHTML=t};
+ var dibujar=function(pts,dash){ruta=L.polyline(pts,{color:col,weight:5,opacity:.85,dashArray:dash?"8 8":null}).addTo(mapa);mapa.fitBounds(ruta.getBounds(),{padding:[30,30]})};
+ fetch("https://router.project-osrm.org/route/v1/driving/"+o[1]+","+o[0]+";"+d[1]+","+d[0]+"?overview=full&geometries=geojson").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var rt=j.routes&&j.routes[0];if(!rt)throw 0;
+  dibujar(rt.geometry.coordinates.map(function(c){return[c[1],c[0]]}));
+  var k=(rt.distance/1000).toFixed(1).replace(".",","),m=Math.max(3,Math.round(rt.duration/60*0.8));
+  info(retiro?"🚗 Desde tu casa hasta <b>"+l.n+"</b>: "+k+" km, unos "+m+" min. <a href=\"https://www.google.com/maps/dir/?api=1&destination="+l.pos[0]+","+l.pos[1]+"\">Cómo llegar</a>":"🛵 Recorrido desde <b>"+l.n+"</b> hasta tu casa: "+k+" km, unos "+m+" min de viaje.");
+ }).catch(function(){dibujar([o,d],true);info("Distancia en línea recta desde <b>"+l.n+"</b>: "+km(l.pos,p).toFixed(1).replace(".",",")+" km.")});
+}
 function resolver(lat,lng,texto){
  var p=[lat,lng];
  if(mapa){if(pin)pin.remove();pin=L.marker(p).addTo(mapa);mapa.setView(p,Math.max(mapa.getZoom(),14))}
@@ -287,11 +301,13 @@ function resolver(lat,lng,texto){
  if(cand.length){
   var l=cerca(cand),s=st(l);
   zres("si","<h3>¡Sí, llegamos!</h3><p>"+esc(texto)+"<br>Te lo llevamos desde <b>"+l.n+"</b> ("+l.z+"). "+s.t+".</p>"+botones(l));
+  recorrido(l,p,false);
  }else{
   var sinZona=L0.filter(function(l){return!l.zona.length});
   var c=cerca(L0),s2=st(c);
   zres("no","<h3>No llegamos a esa dirección</h3><p>"+esc(texto)+"<br>Podés retirar en <b>"+c.n+"</b> ("+c.z+"), "+c.ht.toLowerCase()+". "+s2.t+".</p>"+botones(c)+
    (sinZona.length?'<p style="font-size:17px;opacity:.85">¿Dudas? Escribinos por WhatsApp y te confirmamos.</p>':""));
+  recorrido(c,p,true);
  }
 }
 function usar(d){
