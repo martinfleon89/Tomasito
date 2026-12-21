@@ -298,7 +298,7 @@
   .pthead{font-family:'VT323',monospace;font-size:36px;line-height:.9;color:#1c2430;text-align:center;letter-spacing:1px}
   .ptnamebox{font-family:'VT323',monospace;font-size:28px;line-height:1.1;background:#e9e6b5;border-top:3px solid #b9b78a;border-bottom:3px solid #b9b78a;text-align:center;color:#1c2430;margin:0 -10px}
   .ptstage{position:relative;width:100%;aspect-ratio:720/560;overflow:hidden;touch-action:none;border:3px solid #2b2f2d;border-radius:6px}
-  .ptstage canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+  .ptstage canvas{width:100%;height:100%;display:block}
   .ptsay{position:absolute;left:3%;top:4%;transform:none;background:#fffbe8;color:#1c2430;border:3px solid #2b2f2d;padding:2px 10px;font-family:'VT323',monospace;font-size:24px;line-height:1.1;max-width:46%;text-align:left}
   .ptsay:empty{display:none}
   .ptbars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
@@ -3817,6 +3817,7 @@
   // =================== MASCOTA TOMASITO ===================
   const ptcv = document.getElementById('ptcv'), ptg = ptcv.getContext('2d'), ptSayEl = document.getElementById('ptSay'), ptMsg = document.getElementById('ptMsg');
   const PT_KEY = 'tomasito-mascota', PT_W = 360, PT_H = 280;
+  const PT_R = Math.max(2, Math.min(3, Math.round(window.devicePixelRatio || 2))); ptcv.width = PT_W*PT_R; ptcv.height = PT_H*PT_R;
   const PT_FOOD = [
     {id:'muzza', n:'Porción de muzza', p:6, h:35, f:5},
     {id:'faina', n:'Fainá', p:3, h:18, f:3},
@@ -3940,11 +3941,11 @@
   // ---------- mascotas ilustradas (carpincho, perrito, pingüino) ----------
   const PT_KINDS = [
     {id:'tomasito', n:'Tomasito', d:'La porción más feliz de Bahía', def:'Tomasito'},
-    {id:'carpincho', n:'Carpincho chef', d:'Tranquilo y bonachón', def:'Carpi'},
+    {id:'carpincho', n:'Capybara chef', d:'Tranquilo y bonachón', def:'Capi'},
     {id:'perro', n:'Perrito delivery', d:'Juguetón y fiel', def:'Pancho'},
     {id:'pinguino', n:'Pingüino mozo', d:'Elegante y gracioso', def:'Pingu'}
   ];
-  const PT_ANCH = {tomasito:{top:-150, eye:-108, ed:13, neck:-66, hr:42, mouth:-96}, carpincho:{top:-150, eye:-112, ed:19, neck:-74, hr:46, mouth:-84}, perro:{top:-150, eye:-108, ed:17, neck:-66, hr:44, mouth:-82}, pinguino:{top:-150, eye:-112, ed:14, neck:-78, hr:40, mouth:-96}};
+  const PT_ANCH = {tomasito:{top:-150, eye:-108, ed:13, neck:-66, hr:42, mouth:-96}, carpincho:{top:-142, eye:-119, ed:4.5, neck:-90, hr:40, mouth:-97}, perro:{top:-150, eye:-108, ed:17, neck:-66, hr:44, mouth:-82}, pinguino:{top:-150, eye:-112, ed:14, neck:-78, hr:40, mouth:-96}};
   function ptGrad(g, x0, y0, r, c1, c2){ const gr = g.createRadialGradient(x0 - r*0.35, y0 - r*0.4, r*0.1, x0, y0, r*1.15); gr.addColorStop(0, c1); gr.addColorStop(1, c2); return gr; }
   function ptEll(g, x, y, rx, ry, fill, stroke, lw){ g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI*2); if(fill){ g.fillStyle = fill; g.fill(); } if(stroke){ g.lineWidth = lw || 2; g.strokeStyle = stroke; g.stroke(); } }
   function ptEyeV(g, x, y, r, o, t, seed){
@@ -3980,33 +3981,56 @@
     else if(acc.corona){ g.fillStyle = ptGrad(g, 0, top - 10*k, 26*k, '#ffe58a', '#e0a400'); g.beginPath(); g.moveTo(-24*k, top + 6*k); g.lineTo(-26*k, top - 20*k); g.lineTo(-12*k, top - 6*k); g.lineTo(0, top - 26*k); g.lineTo(12*k, top - 6*k); g.lineTo(26*k, top - 20*k); g.lineTo(24*k, top + 6*k); g.closePath(); g.fill(); g.strokeStyle = '#b07a10'; g.lineWidth = 2; g.stroke(); [[-26,-20],[0,-26],[26,-20]].forEach(([a, b]) => ptEll(g, a*k, top + b*k, 4*k, 4*k, '#e8344a')); }
   }
   function ptCarpincho(g, o, t){
-    const br = 1 + Math.sin(t*2.2)*0.015, A = PT_ANCH.carpincho;
-    // cuerpo
+    // capybara sentado de costado, mirando a la derecha, con los ojitos cerrados de relajado
+    const A = PT_ANCH.carpincho, br = 1 + Math.sin(t*2.2)*0.015, BASE = '#c9884c', SH = '#b06e3a', MUZ = '#8c5530', LN = '#3b1d0a';
+    const nod = o.sleep ? Math.sin(t*1.6)*1.2 : (o.cheer ? Math.sin(t*10)*2 : 0);
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    // pata de atrás (lejos)
+    ptEll(g, -30, -4, 17, 6, SH);
+    // cuerpo con cuello
+    const body = () => { g.beginPath(); g.moveTo(-40, 0); g.bezierCurveTo(-58, -10, -62, -62, -34, -84); g.bezierCurveTo(-24, -94, -14, -104, -4, -106); g.lineTo(34, -96); g.bezierCurveTo(40, -70, 40, -30, 24, 0); g.closePath(); };
     g.save(); g.scale(1, br);
-    ptEll(g, -24, -8, 15, 10, '#7a4f2c'); ptEll(g, 24, -8, 15, 10, '#7a4f2c');
-    g.fillStyle = ptGrad(g, 0, -42, 46, '#c08a58', '#8a5d36'); g.beginPath(); g.ellipse(0, -42, 46, 40, 0, 0, Math.PI*2); g.fill();
-    // delantal
-    g.fillStyle = '#fbfaf6'; g.beginPath(); g.moveTo(-24, -66); g.lineTo(24, -66); g.quadraticCurveTo(30, -30, 22, -10); g.quadraticCurveTo(0, -2, -22, -10); g.quadraticCurveTo(-30, -30, -24, -66); g.fill(); g.strokeStyle = '#e2ddd2'; g.lineWidth = 2; g.stroke();
-    rr(g, -11, -40, 22, 14, 4); g.strokeStyle = '#d9d2c4'; g.stroke(); g.fillStyle = '#d63a24'; g.font = '800 10px Archivo, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('T', 0, -54);
-    // patitas
-    const wave = o.cheer ? Math.sin(t*10)*0.5 : 0;
-    g.save(); g.translate(-40, -52); g.rotate(-0.4 - wave); ptEll(g, 0, 12, 11, 17, '#9a6a40'); g.restore();
-    g.save(); g.translate(40, -52); g.rotate(0.4 + wave); ptEll(g, 0, 12, 11, 17, '#9a6a40'); g.restore();
+    body(); g.fillStyle = BASE; g.fill();
+    g.save(); body(); g.clip();
+    // sombra de abajo y del pecho
+    g.fillStyle = SH; g.beginPath(); g.ellipse(-6, 4, 54, 22, 0, 0, Math.PI*2); g.fill();
+    g.beginPath(); g.moveTo(0, -94); g.quadraticCurveTo(22, -80, 40, -84); g.lineTo(40, -98); g.closePath(); g.fill();
     g.restore();
-    ptDirtV(g, o.dirt, [[-20,-30,7],[18,-48,6],[30,-20,5],[-32,-56,5]]);
-    // cabeza
-    g.save(); g.translate(0, -104);
-    const tw = Math.sin(t*1.3) > 0.97 ? 0.25 : 0;
-    g.save(); g.translate(-32, -32); g.rotate(-0.3 - tw); ptEll(g, 0, 0, 10, 9, '#7a4f2c'); ptEll(g, 0, 1, 5, 4.5, '#c98a6a'); g.restore();
-    g.save(); g.translate(32, -32); g.rotate(0.3); ptEll(g, 0, 0, 10, 9, '#7a4f2c'); ptEll(g, 0, 1, 5, 4.5, '#c98a6a'); g.restore();
-    g.fillStyle = ptGrad(g, 0, 0, 46, '#c99566', '#8f6038'); rr(g, -46, -38, 92, 76, 34); g.fill();
-    g.fillStyle = ptGrad(g, 0, 18, 34, '#a87a4f', '#7d5330'); rr(g, -32, 2, 64, 36, 18); g.fill();
-    rr(g, -15, 6, 30, 13, 6); g.fillStyle = '#3b2416'; g.fill(); ptEll(g, -7, 12, 3, 2.5, '#1c100a'); ptEll(g, 7, 12, 3, 2.5, '#1c100a'); ptEll(g, -4, 9, 4, 1.5, 'rgba(255,255,255,.25)');
+    // línea del muslo
+    g.strokeStyle = LN; g.lineWidth = 2.2; g.beginPath(); g.moveTo(-34, -44); g.bezierCurveTo(-18, -48, -6, -30, -8, -4); g.stroke();
+    // patas de adelante
+    [[14, SH], [26, BASE]].forEach(([x, c]) => { g.fillStyle = c; rr(g, x - 6, -46, 12, 46, 6); g.fill(); g.strokeStyle = LN; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x - 6, -26); g.quadraticCurveTo(x - 7, -12, x - 5, -4); g.stroke(); });
+    [[14, SH], [26, BASE]].forEach(([x, c]) => { ptEll(g, x + 3, -2, 9, 4.5, c); g.strokeStyle = 'rgba(59,29,10,.6)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x + 3, -5); g.lineTo(x + 3, 0); g.moveTo(x + 7, -5); g.lineTo(x + 7, 0); g.stroke(); });
     g.restore();
-    ptEyeV(g, -A.ed, A.eye, 7.5, o, t, 0); ptEyeV(g, A.ed, A.eye, 7.5, o, t, 3);
-    ptBlush(g, -33, -92, 11); ptBlush(g, 33, -92, 11);
-    ptMouthV(g, 0, A.mouth, 12, o, t);
-    ptAccV(g, 'carpincho', o, t);
+    ptDirtV(g, o.dirt, [[-30,-30,7],[-12,-60,6],[-40,-56,5],[20,-70,5]]);
+    // cabeza larga
+    g.save(); g.translate(0, nod);
+    // orejita atrás
+    ptEll(g, -4, -130, 8, 7, BASE); ptEll(g, -3, -129, 4.5, 4, SH); g.strokeStyle = LN; g.lineWidth = 2; g.beginPath(); g.ellipse(-4, -130, 8, 7, 0, Math.PI*0.9, Math.PI*2.1); g.stroke();
+    const head = () => { g.beginPath(); g.moveTo(-14, -112); g.bezierCurveTo(-14, -130, 6, -139, 24, -137); g.bezierCurveTo(46, -136, 60, -127, 63, -113); g.bezierCurveTo(65, -98, 58, -87, 45, -86); g.bezierCurveTo(28, -85, 8, -88, -2, -93); g.bezierCurveTo(-11, -97, -14, -104, -14, -112); g.closePath(); };
+    head(); g.fillStyle = BASE; g.fill();
+    g.save(); head(); g.clip();
+    // hocico oscuro
+    g.fillStyle = MUZ; g.beginPath(); g.ellipse(55, -111, 19, 26, 0, 0, Math.PI*2); g.fill();
+    // brillo arriba de la cabeza
+    ptEll(g, 16, -132, 16, 3.5, 'rgba(255,230,190,.35)');
+    g.restore();
+    // borde del hocico
+    g.strokeStyle = LN; g.lineWidth = 2; g.beginPath(); g.moveTo(39, -134); g.bezierCurveTo(33, -119, 34, -100, 40, -87); g.stroke();
+    // nariz
+    g.lineWidth = 2.2; g.beginPath(); g.moveTo(49, -122); g.quadraticCurveTo(53, -126, 57, -123); g.moveTo(58, -122); g.quadraticCurveTo(61, -125, 63, -121); g.stroke();
+    // boca
+    if(o.eating){ const op = 3 + Math.abs(Math.sin(t*12))*4; ptEll(g, 53, -95, 6, op, '#5a1d12'); }
+    else { g.lineWidth = 2; g.beginPath(); g.moveTo(56, -111); g.quadraticCurveTo(55, -100, 49, -97); g.moveTo(56, -111); g.quadraticCurveTo(59, -100, 62, -99); g.stroke(); }
+    // ojo
+    const ex = 20, ey = A.eye;
+    g.strokeStyle = LN; g.lineWidth = 2.6;
+    if(o.mood < 35 && !o.sleep){ g.beginPath(); g.moveTo(ex - 6, ey); g.lineTo(ex + 6, ey); g.stroke(); g.lineWidth = 2; g.beginPath(); g.moveTo(ex - 6, ey - 7); g.lineTo(ex + 5, ey - 5); g.stroke(); }
+    else if(o.cheer && !o.sleep){ g.beginPath(); g.arc(ex, ey + 3, 6, 1.15*Math.PI, 1.85*Math.PI); g.stroke(); }
+    else { g.beginPath(); g.arc(ex, ey - 4, 7, 0.2*Math.PI, 0.8*Math.PI); g.stroke(); }
+    ptBlush(g, 30, -104, 8);
+    g.restore();
+    g.save(); g.translate(16, nod); ptAccV(g, 'carpincho', o, t); g.restore();
   }
   function ptPerro(g, o, t){
     const A = PT_ANCH.perro, wag = Math.sin(t*(o.mood > 60 ? 14 : 4))*(o.sleep ? 0.05 : 0.45);
@@ -4112,10 +4136,34 @@
     const o2 = Object.assign({}, o, {acc: Object.assign({}, acc, {bufanda:false})});
     ptAccV(g, 'tomasito', o2, t);
   }
+  // sombra en el piso: se achica cuando salta
+  function ptShadow(m, x, y, s, j){ const k = Math.max(0.55, 1 - j/60); const sh = m.createRadialGradient(x, y, 2, x, y, 58*s*k); sh.addColorStop(0, 'rgba(60,25,5,' + (0.42*k).toFixed(3) + ')'); sh.addColorStop(1, 'rgba(60,25,5,0)'); m.fillStyle = sh; m.beginPath(); m.ellipse(x, y + 2, 58*s*k, 13*s*k, 0, 0, Math.PI*2); m.fill(); }
+  // estrellita de 4 puntas
+  function ptStar(m, x, y, r){ m.save(); m.translate(x, y); m.fillStyle = '#fff7cf'; m.strokeStyle = '#e0a400'; m.lineWidth = 1.2; m.beginPath(); m.moveTo(0, -r); m.quadraticCurveTo(r*0.18, -r*0.18, r, 0); m.quadraticCurveTo(r*0.18, r*0.18, 0, r); m.quadraticCurveTo(-r*0.18, r*0.18, -r, 0); m.quadraticCurveTo(-r*0.18, -r*0.18, 0, -r); m.fill(); m.stroke(); m.restore(); }
+  // estilo "sticker": dibuja el personaje aparte, le da luz y volumen, y le pone contorno
+  const ptLay = document.createElement('canvas'), ptTint = document.createElement('canvas');
+  function ptSticker(dst, w, h, sc, draw, bb, ly0, ly1){
+    if(ptLay.width !== w || ptLay.height !== h){ ptLay.width = ptTint.width = w; ptLay.height = ptTint.height = h; }
+    const L = ptLay.getContext('2d'), T = ptTint.getContext('2d');
+    const bx = Math.max(0, Math.floor(bb[0]*sc)), by = Math.max(0, Math.floor(bb[1]*sc)), bw = Math.min(w, Math.ceil(bb[2]*sc)) - bx, bh = Math.min(h, Math.ceil(bb[3]*sc)) - by;
+    if(bw <= 0 || bh <= 0) return;
+    L.setTransform(1,0,0,1,0,0); L.globalCompositeOperation = 'source-over'; L.clearRect(bx, by, bw, bh);
+    L.setTransform(sc,0,0,sc,0,0); draw(L);
+    L.setTransform(1,0,0,1,0,0); L.globalCompositeOperation = 'source-atop';
+    const lg = L.createLinearGradient(bx + bw*0.25, ly0*sc, bx + bw*0.65, ly1*sc); lg.addColorStop(0, 'rgba(255,248,225,.24)'); lg.addColorStop(0.45, 'rgba(255,248,225,0)'); lg.addColorStop(1, 'rgba(70,25,0,.22)');
+    L.fillStyle = lg; L.fillRect(bx, by, bw, bh); L.globalCompositeOperation = 'source-over';
+    T.setTransform(1,0,0,1,0,0); T.globalCompositeOperation = 'source-over'; T.clearRect(bx, by, bw, bh); T.drawImage(ptLay, bx, by, bw, bh, bx, by, bw, bh);
+    T.globalCompositeOperation = 'source-in'; T.fillStyle = '#3b1d0a'; T.fillRect(bx, by, bw, bh); T.globalCompositeOperation = 'source-over';
+    dst.save(); dst.setTransform(1,0,0,1,0,0);
+    const off = Math.max(1.5, sc*1.3);
+    for(let a=0;a<12;a++){ const an = a/12*Math.PI*2, dx = Math.cos(an)*off, dy = Math.sin(an)*off; dst.drawImage(ptTint, bx, by, bw, bh, bx + dx, by + dy, bw, bh); }
+    dst.drawImage(ptLay, bx, by, bw, bh, bx, by, bw, bh); dst.restore();
+  }
   function ptAnimal(g, kind, x, y, s, t, o){
     g.save(); g.translate(x, y);
-    const sh = g.createRadialGradient(0, 0, 4, 0, 0, 56*s); sh.addColorStop(0, 'rgba(60,30,10,.35)'); sh.addColorStop(1, 'rgba(60,30,10,0)'); g.fillStyle = sh; g.beginPath(); g.ellipse(0, 0, 56*s, 12*s, 0, 0, Math.PI*2); g.fill();
-    g.translate(0, -(o.jump || 0)); g.scale(s, s);
+    if(!o.noShadow){ const sh = g.createRadialGradient(0, 0, 4, 0, 0, 56*s); sh.addColorStop(0, 'rgba(60,30,10,.35)'); sh.addColorStop(1, 'rgba(60,30,10,0)'); g.fillStyle = sh; g.beginPath(); g.ellipse(0, 0, 56*s, 12*s, 0, 0, Math.PI*2); g.fill(); }
+    const j = o.jump || 0, br = o.sleep ? Math.sin(t*1.6)*0.022 : Math.sin(t*2.6)*0.013, st = Math.min(0.08, j*0.004);
+    g.translate(0, -j); g.scale(s*(1 + br*0.6 - st*0.5), s*(1 - br + st));
     if(kind === 'carpincho') ptCarpincho(g, o, t); else if(kind === 'perro') ptPerro(g, o, t); else if(kind === 'pinguino') ptPinguino(g, o, t); else ptTomasitoV(g, o, t);
     g.restore();
   }
@@ -4123,7 +4171,7 @@
   const ptScn = {};
   function ptScene(night){
     const key = night ? 'n' : 'd'; if(ptScn[key]) return ptScn[key];
-    const c = document.createElement('canvas'); c.width = 720; c.height = 560; const g = c.getContext('2d'); g.scale(2, 2);
+    const c = document.createElement('canvas'); c.width = PT_W*PT_R; c.height = PT_H*PT_R; const g = c.getContext('2d'); g.scale(PT_R, PT_R);
     const wall = g.createLinearGradient(0, 0, 0, 170); wall.addColorStop(0, '#fff1d6'); wall.addColorStop(1, '#f5d6a6'); g.fillStyle = wall; g.fillRect(0, 0, 360, 170);
     for(let x=0; x<360; x+=26){ g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(x, 0, 11, 150); }
     // ventana
@@ -4174,12 +4222,18 @@
   function ptHeartV(g, x, y, s, a){ g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); g.fillStyle = '#ff4f73'; g.beginPath(); g.moveTo(0, 6); g.bezierCurveTo(-12, -2, -8, -12, 0, -6); g.bezierCurveTo(8, -12, 12, -2, 0, 6); g.fill(); ptEll(g, -3.5, -5, 2.2, 1.6, 'rgba(255,255,255,.7)'); g.restore(); }
   function ptRenderVec(){
     const m = ptg, A = ptAnim, st = ptStage(); m.setTransform(1,0,0,1,0,0); m.imageSmoothingEnabled = true;
-    m.drawImage(ptScene(PT.sleep), 0, 0); m.setTransform(2,0,0,2,0,0);
+    m.drawImage(ptScene(PT.sleep), 0, 0); m.setTransform(PT_R,0,0,PT_R,0,0);
     // fuego del horno animado
     for(let k=0;k<5;k++){ const x = 50 + k*9, h = 10 + Math.sin(ptT*9 + k*1.7)*4 + (k%2)*3; const fg = m.createLinearGradient(0, 150 - h, 0, 150); fg.addColorStop(0, 'rgba(255,220,90,.95)'); fg.addColorStop(1, 'rgba(240,90,30,.95)'); m.fillStyle = fg; m.beginPath(); m.moveTo(x - 5, 150); m.quadraticCurveTo(x - 4, 150 - h*0.6, x, 150 - h); m.quadraticCurveTo(x + 4, 150 - h*0.6, x + 5, 150); m.fill(); }
     A.balls.forEach(b => { const gr = m.createRadialGradient(b.x - 4, b.y - 4, 1, b.x, b.y, 14); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.25, b.c); gr.addColorStop(1, b.c); m.fillStyle = gr; m.beginPath(); m.arc(b.x, b.y, 13, 0, Math.PI*2); m.fill(); m.strokeStyle = 'rgba(0,0,0,.25)'; m.lineWidth = 1.5; m.stroke(); });
-    const s = [0.95, 1.07, 1.18][st];
-    ptAnimal(m, PT.kind, 180, 236, s, ptT, {stage:st, mood:ptMood(), sleep:PT.sleep, dirt: PT.li < 50 ? (50 - PT.li)/50 : 0, eating: A.eat > 0, acc: PT.wear, jump: A.jump || 0, cheer: A.jump > 2 || A.hearts.length > 2});
+    const s = [0.95, 1.04, 1.1][st], FY = 240;
+    ptShadow(m, 180, FY, s, A.jump || 0);
+    // motas de luz bajo la lámpara
+    if(!PT.sleep){ for(let k=0;k<9;k++){ const ph = k*1.7, x = 110 + Math.sin(ptT*0.3 + ph)*34 + (k - 4)*7, y = 44 + ((ptT*5 + k*19) % 130), a = 0.18 + 0.2*Math.sin(ptT*2 + ph); if(a <= 0) continue; m.fillStyle = 'rgba(255,240,190,' + a.toFixed(3) + ')'; m.beginPath(); m.arc(x, y, 0.9 + (k%3)*0.4, 0, Math.PI*2); m.fill(); } }
+    const po = {stage:st, mood:ptMood(), sleep:PT.sleep, dirt: PT.li < 50 ? (50 - PT.li)/50 : 0, eating: A.eat > 0, acc: PT.wear, jump: A.jump || 0, cheer: A.jump > 2 || A.hearts.length > 2, noShadow:true};
+    ptSticker(m, ptcv.width, ptcv.height, PT_R, L => ptAnimal(L, PT.kind, 180, FY, s, ptT, po), [180 - 120, FY - 250*s, 180 + 120, FY + 12], FY - 200*s, FY);
+    // brillitos cuando está muy contento
+    if(!PT.sleep && po.mood > 80){ for(let k=0;k<5;k++){ const an = -2.6 + k*0.95 + Math.sin(ptT*0.7 + k)*0.1, r = 92*s, tw = Math.sin(ptT*2.6 + k*2.1); if(tw > 0) ptStar(m, 180 + Math.cos(an)*r, FY - 110*s + Math.sin(an)*r*0.9, 2 + tw*5); } }
     if(A.eat > 0 && A.food){ const k = A.eat/1.2, an = PT_ANCH[PT.kind]; ptFoodDraw(m, A.food, 180, 236 + an.mouth*s - 30 + (1 - k)*26, 1.6*k + 0.3); }
     A.bubbles.forEach(b => { m.globalAlpha = Math.min(1, b.t); const gr = m.createRadialGradient(b.x - b.r*0.3, b.y - b.r*0.3, 1, b.x, b.y, b.r); gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(0.6, 'rgba(190,230,255,.35)'); gr.addColorStop(1, 'rgba(160,210,255,.6)'); m.fillStyle = gr; m.beginPath(); m.arc(b.x, b.y, b.r, 0, Math.PI*2); m.fill(); m.globalAlpha = 1; });
     A.hearts.forEach(h => { if(h.txt){ m.globalAlpha = Math.min(1, h.t); m.fillStyle = h.c || '#1c1917'; m.font = '800 ' + (h.s || 16) + 'px Archivo, sans-serif'; m.textAlign = 'center'; m.fillText(h.txt, h.x, h.y); m.globalAlpha = 1; } else ptHeartV(m, h.x, h.y, 1.2, Math.min(1, h.t)); });
@@ -4189,7 +4243,9 @@
   // vista previa (elegir mascota y tienda)
   function ptPreview(cv, kind, acc, stage){
     const g = cv.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.clearRect(0, 0, cv.width, cv.height);
-    const s = cv.height/190; ptAnimal(g, kind, cv.width/2, cv.height*0.95, s, 0.3, {stage: stage ?? 2, mood:90, acc: acc || {}});
+    const s = cv.height/200, fy = cv.height*0.94;
+    ptShadow(g, cv.width/2, fy, s, 0);
+    ptSticker(g, cv.width, cv.height, 1, L => ptAnimal(L, kind, cv.width/2, fy, s, 0.3, {stage: stage ?? 2, mood:90, acc: acc || {}, noShadow:true}), [0, 0, cv.width, cv.height], fy - 190*s, fy);
   }
   const ptLow = document.createElement('canvas');
   function ptPixHeart(g, x, y, c){ const rows = ['.X.X.','XXXXX','XXXXX','.XXX.','..X..']; rows.forEach((row, j) => row.split('').forEach((ch, i) => { if(ch === 'X') pxR(g, x + i - 2, y + j - 2, 1, 1, c); })); }
