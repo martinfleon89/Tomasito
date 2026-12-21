@@ -328,12 +328,18 @@ function aproximar(d,nom){
  var calle=(d.calle&&d.calle.nombre)||"",alt=parseInt(d.altura&&d.altura.valor,10);
  if(!calle||!alt){sinAltura(nom);return}
  zres("aviso","<p style='margin:0'>Buscando esa altura…</p>");
- var osm="https://nominatim.openstreetmap.org/search?"+new URLSearchParams({street:alt+" "+calle.replace(/^D /,"D'"),city:"Bahía Blanca",state:"Buenos Aires",country:"Argentina",format:"json",addressdetails:"1",limit:"1"});
- fetch(osm,{headers:{"Accept-Language":"es"}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-  var x=j&&j[0];
-  if(x&&x.address&&x.address.house_number){resolver(+x.lat,+x.lon,nom);return}
-  throw 0;
- }).catch(function(){cercanos(calle,alt,nom)});
+ arcgis(calle.replace(/^D /,"D'")+" "+alt,nom,function(){cercanos(calle,alt,nom)});
+}
+/* Segundo buscador (ArcGIS): tiene numeración donde al oficial le faltan cuadras.
+   Sólo acepta resultados con altura y dentro de Bahía Blanca. */
+function arcgis(texto,nom,siNo){
+ var url="https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?"+new URLSearchParams({SingleLine:texto+", Bahía Blanca, Buenos Aires, Argentina",countryCode:"ARG",f:"json",maxLocations:"3",outFields:"Addr_type,City",forStorage:"false"});
+ fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var ok=(j.candidates||[]).filter(function(c){var t=(c.attributes||{}).Addr_type||"",x=c.location&&c.location.x,y=c.location&&c.location.y;
+   return c.score>=90&&/^(PointAddress|StreetAddress|StreetAddressExt|StreetInt)$/.test(t)&&y<-38.6&&y>-38.85&&x<-62.1&&x>-62.4})[0];
+  if(!ok)throw 0;
+  resolver(ok.location.y,ok.location.x,nom);
+ }).catch(siNo);
 }
 function cercanos(calle,alt,nom){
  var pasos=[50,100,150,200,300,400,500],alts=[];
@@ -352,7 +358,9 @@ document.getElementById("zf").addEventListener("submit",function(e){
  zres("aviso","<p style='margin:0'>Buscando…</p>");document.getElementById("zopc").innerHTML="";
  fetch(GEOREF+new URLSearchParams({direccion:q,provincia:"Buenos Aires",departamento:"Bahía Blanca",max:"5"})).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
   var ds=j.direcciones||[];
-  if(!ds.length){zres("aviso","<h3>No encontramos esa dirección</h3><p>Revisá cómo está escrita, probá con dos calles que se crucen o tocá tu casa en el mapa.</p>");return}
+  var bb=ds.filter(function(d){return/^bah[ií]a blanca$/i.test(((d.localidad_censal||{}).nombre||"").trim())});
+  if(bb.length)ds=bb; /* repartimos sólo en Bahía Blanca: afuera Cabildo, Cerri, etc. */
+  if(!ds.length){arcgis(q,q,function(){zres("aviso","<h3>No encontramos esa dirección</h3><p>Revisá cómo está escrita, probá con dos calles que se crucen o tocá tu casa en el mapa.</p>")});return}
   if(ds.length===1){usar(ds[0]);return}
   zres("aviso","<h3>¿Cuál de estas es?</h3>");
   ds.forEach(function(d){var b=document.createElement("button");b.textContent=d.nomenclatura||(d.calle&&d.calle.nombre)||"Opción";b.onclick=function(){usar(d)};document.getElementById("zopc").appendChild(b)});
