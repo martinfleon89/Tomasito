@@ -317,8 +317,35 @@ function resolver(lat,lng,texto){
 function usar(d){
  document.getElementById("zopc").innerHTML="";
  var u=d.ubicacion||{},nom=(d.nomenclatura||(d.calle&&d.calle.nombre)||"").replace(/, Bah[ií]a Blanca.*$/i,"");
- if(u.lat==null||u.lon==null){zres("aviso","<h3>No encontramos esa altura</h3><p>"+esc(nom)+"<br>Probá con dos calles que se crucen (ej: Alem y Brown) o tocá tu casa en el mapa.</p>");return}
+ if(u.lat==null||u.lon==null){aproximar(d,nom);return}
  resolver(u.lat,u.lon,nom);
+}
+function sinAltura(nom){zres("aviso","<h3>No encontramos esa altura</h3><p>"+esc(nom)+"<br>Probá con dos calles que se crucen (ej: Alem y Brown) o tocá tu casa en el mapa.</p>")}
+/* Cuando el buscador oficial reconoce la calle pero no tiene ese número:
+   1) se busca la dirección exacta en OpenStreetMap;
+   2) si no está, se usa el número más cercano de la misma calle que sí tenga ubicación. */
+function aproximar(d,nom){
+ var calle=(d.calle&&d.calle.nombre)||"",alt=parseInt(d.altura&&d.altura.valor,10);
+ if(!calle||!alt){sinAltura(nom);return}
+ zres("aviso","<p style='margin:0'>Buscando esa altura…</p>");
+ var osm="https://nominatim.openstreetmap.org/search?"+new URLSearchParams({street:alt+" "+calle.replace(/^D /,"D'"),city:"Bahía Blanca",state:"Buenos Aires",country:"Argentina",format:"json",addressdetails:"1",limit:"1"});
+ fetch(osm,{headers:{"Accept-Language":"es"}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var x=j&&j[0];
+  if(x&&x.address&&x.address.house_number){resolver(+x.lat,+x.lon,nom);return}
+  throw 0;
+ }).catch(function(){cercanos(calle,alt,nom)});
+}
+function cercanos(calle,alt,nom){
+ var pasos=[50,100,150,200,300,400,500],alts=[];
+ pasos.forEach(function(p){if(alt-p>0)alts.push(alt-p);alts.push(alt+p)});
+ Promise.all(alts.map(function(a){
+  return fetch(GEOREF+new URLSearchParams({direccion:calle+" "+a,provincia:"Buenos Aires",departamento:"Bahía Blanca",max:"1"})).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+   var x=(j.direcciones||[])[0],u=x&&x.ubicacion;return u&&u.lat!=null?{a:a,lat:u.lat,lon:u.lon}:null}).catch(function(){return null})
+ })).then(function(rs){
+  rs=rs.filter(Boolean).sort(function(p,q){return Math.abs(p.a-alt)-Math.abs(q.a-alt)});
+  if(!rs.length){sinAltura(nom);return}
+  resolver(rs[0].lat,rs[0].lon,nom+" (ubicación aproximada)");
+ });
 }
 document.getElementById("zf").addEventListener("submit",function(e){
  e.preventDefault();var q=document.getElementById("zdir").value.trim();if(!q)return;
