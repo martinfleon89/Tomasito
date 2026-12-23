@@ -2492,7 +2492,7 @@
 "419": {
 "nombre": "Aquarius Pera 1.5 L",
 "precio": 8600,
-"activo": true,
+"activo": false,
 "cat": "Bebidas Mesas"
 },
 "420": {
@@ -2660,7 +2660,7 @@
 "447": {
 "nombre": "Aquarius Pera 1.5 L (llevar)",
 "precio": 5400,
-"activo": true,
+"activo": false,
 "cat": "Bebidas para llevar"
 },
 "448": {
