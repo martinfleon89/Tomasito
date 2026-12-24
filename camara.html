@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cámara y monitor</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:#14211b;color:#f4f7f5;font:17px/1.5 system-ui,sans-serif;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column;gap:14px;padding:18px;width:100%;max-width:1100px;margin:auto}
+h1{font-size:30px;line-height:1.1;margin:0}
+p{margin:0}
+button,input,select{font:inherit;min-height:48px;border-radius:10px;border:1px solid #6d8578;padding:8px 16px;background:#24372d;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.grande{min-height:92px;font-size:22px;font-weight:600;background:#f4f7f5;color:#14211b}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input{width:9em;font-size:24px;letter-spacing:3px;text-transform:uppercase}
+video{width:100%;max-height:72dvh;background:#000;border-radius:10px;object-fit:contain}
+video.espejo{transform:scaleX(-1)}
+#codigo{font-size:42px;letter-spacing:6px;font-weight:700;color:#ffd166}
+#estado{min-height:1.5em}
+#pantalla:fullscreen{background:#000}
+#pantalla:fullscreen video{height:100%;max-height:none;border-radius:0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Cámara y monitor</h1>
+
+  <section id="inicio" class="fila">
+    <p>Conectá los dos equipos al mismo Wi-Fi. ¿Qué va a ser este?</p>
+    <button class="grande" id="serCamara" style="flex:1 1 220px">Cámara</button>
+    <button class="grande" id="serMonitor" style="flex:1 1 220px">Monitor</button>
+  </section>
+
+  <section id="datosCamara" hidden>
+    <p>Escribí este código en el monitor:</p>
+    <div id="codigo"></div>
+  </section>
+
+  <form id="entrar" class="fila" hidden>
+    <label for="clave">Código de la cámara</label>
+    <input id="clave" maxlength="6" autocomplete="off" autocapitalize="characters" required>
+    <button>Conectar</button>
+  </form>
+
+  <p id="estado" role="status"></p>
+  <div id="pantalla" hidden><video id="video" autoplay playsinline muted></video></div>
+
+  <div id="botonesCamara" class="fila" hidden>
+    <button id="girar">Cambiar cámara</button>
+    <label for="calidad">Calidad</label>
+    <select id="calidad"><option value="480">480p</option><option value="720" selected>720p</option><option value="1080">1080p</option></select>
+    <button id="codigoNuevo">Código nuevo</button>
+  </div>
+  <div id="botonesMonitor" class="fila" hidden>
+    <button id="completa">Pantalla completa</button>
+    <button id="espejo">Espejo</button>
+    <button id="foto">Sacar foto</button>
+  </div>
+  <button id="salir" hidden>Salir</button>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const PREFIJO = 'camara-monitor-';
+const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+// Sin servidores ICE: el video solo puede ir directo por la red local.
+const opciones = () => ({config: {iceServers: []}, ...(window.PRUEBA || {})});
+const llamadas = new Map();
+let peer, stream, lado = 'environment', conexion, llamada, reintento, espera, codigo, bloqueo;
+
+const decir = t => $('estado').textContent = t;
+const mostrar = (...ids) => ids.forEach(i => $(i).hidden = false);
+
+async function noDormir() {
+  try { bloqueo = await navigator.wakeLock.request('screen'); } catch {}
+}
+document.addEventListener('visibilitychange', () => {
+  if (bloqueo && document.visibilityState === 'visible') noDormir();
+});
+
+function crearCodigo() {
+  return [...crypto.getRandomValues(new Uint8Array(6))].map(n => LETRAS[n % 32]).join('');
+}
+
+// ---------- Cámara ----------
+async function abrirCamara() {
+  const alto = +$('calidad').value;
+  stream?.getTracks().forEach(t => t.stop());
+  stream = await navigator.mediaDevices.getUserMedia({
+    audio: false,
+    video: {facingMode: lado, height: {ideal: alto}, width: {ideal: Math.round(alto * 16 / 9)}}
+  });
+  $('video').srcObject = stream;
+  const pista = stream.getVideoTracks()[0];
+  for (const c of llamadas.values())
+    c.peerConnection?.getSenders().forEach(s => s.replaceTrack(pista));
+}
+
+function contar() {
+  const n = llamadas.size;
+  decir(n ? `Transmitiendo a ${n} ${n === 1 ? 'monitor' : 'monitores'}` : 'Esperando al monitor…');
+}
+
+function publicar() {
+  peer?.destroy();
+  llamadas.clear();
+  codigo = crearCodigo();
+  $('codigo').textContent = codigo;
+  decir('Preparando la conexión…');
+  const p = peer = new Peer(PREFIJO + codigo, opciones());
+  p.on('open', contar);
+  p.on('connection', c => {
+    c.on('open', () => {
+      const l = p.call(c.peer, stream);
+      llamadas.set(c.peer, l);
+      contar();
+    });
+    const fin = () => { llamadas.get(c.peer)?.close(); llamadas.delete(c.peer); if (p === peer) contar(); };
+    c.on('close', fin);
+    c.on('iceStateChanged', s => { if (s === 'failed' || s === 'closed') fin(); });
+  });
+  p.on('disconnected', () => setTimeout(() => { if (p === peer && !p.destroyed) p.reconnect(); }, 3000));
+  p.on('error', e => {
+    if (p !== peer) return;
+    if (e.type === 'unavailable-id') publicar();
+    else if (e.type !== 'peer-unavailable') decir('Sin conexión con el servicio que une los equipos. Revisá internet.');
+  });
+}
+
+async function cambiar(accion) {
+  try { accion(); await abrirCamara(); }
+  catch { decir('No se pudo usar esa cámara o calidad. Probá otra.'); }
+}
+
+$('serCamara').onclick = async () => {
+  if (!navigator.mediaDevices) return decir('Abrí esta página desde su dirección https, no como archivo.');
+  try { await abrirCamara(); }
+  catch (e) {
+    return decir(e.name === 'NotAllowedError'
+      ? 'Falta el permiso de cámara. Activalo en el navegador y volvé a intentar.'
+      : 'No se pudo abrir la cámara. Cerrá otras apps que la estén usando.');
+  }
+  $('inicio').hidden = true;
+  mostrar('datosCamara', 'pantalla', 'botonesCamara', 'salir');
+  noDormir();
+  publicar();
+};
+$('girar').onclick = () => cambiar(() => lado = lado === 'user' ? 'environment' : 'user');
+$('calidad').onchange = () => cambiar(() => {});
+$('codigoNuevo').onclick = publicar;
+
+// ---------- Monitor ----------
+function reintentar(texto) {
+  decir(texto);
+  clearTimeout(reintento);
+  clearTimeout(espera);
+  reintento = setTimeout(conectar, 4000);
+}
+
+function conectar() {
+  clearTimeout(reintento);
+  clearTimeout(espera);
+  peer?.destroy();
+  decir('Buscando la cámara…');
+  const p = peer = new Peer(opciones());
+  const vigente = () => p === peer;
+  espera = setTimeout(() => vigente() &&
+    reintentar('No llega el video. Fijate que los dos estén en el mismo Wi-Fi y que no sea la red de invitados.'), 15000);
+  p.on('open', () => {
+    conexion = p.connect(PREFIJO + codigo);
+    conexion.on('close', () => vigente() && reintentar('Se cortó la cámara. Reconectando…'));
+    conexion.on('iceStateChanged', s => s === 'failed' && vigente() && reintentar('Se cortó la conexión. Reconectando…'));
+  });
+  p.on('call', l => {
+    if (l.peer !== PREFIJO + codigo) return l.close();
+    llamada = l;
+    l.on('stream', s => {
+      $('video').srcObject = s;
+      $('video').play().catch(() => {});
+      mostrar('pantalla', 'botonesMonitor');
+      $('entrar').hidden = true;
+    });
+    l.answer();
+  });
+  p.on('error', e => {
+    if (!vigente()) return;
+    reintentar(e.type === 'peer-unavailable'
+      ? 'No encuentro esa cámara. Revisá el código. Sigo probando…'
+      : 'Sin conexión con el servicio que une los equipos. Sigo probando…');
+  });
+}
+
+$('video').addEventListener('playing', () => {
+  if (!llamada) return;
+  clearTimeout(espera);
+  decir('En vivo');
+});
+
+$('serMonitor').onclick = () => {
+  $('inicio').hidden = true;
+  mostrar('entrar', 'salir');
+  $('clave').focus();
+};
+$('entrar').onsubmit = e => {
+  e.preventDefault();
+  codigo = $('clave').value.trim().toUpperCase();
+  noDormir();
+  conectar();
+};
+$('completa').onclick = () => {
+  if ($('pantalla').requestFullscreen) $('pantalla').requestFullscreen().catch(() => {});
+  else $('video').webkitEnterFullscreen?.();
+};
+$('espejo').onclick = () => $('video').classList.toggle('espejo');
+$('foto').onclick = () => {
+  const v = $('video'), c = document.createElement('canvas');
+  if (!v.videoWidth) return;
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext('2d').drawImage(v, 0, 0);
+  c.toBlob(b => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = `foto-${Date.now()}.jpg`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }, 'image/jpeg', .92);
+};
+$('salir').onclick = () => location.reload();
+if (!window.Peer) decir('No se pudo cargar la página completa. Revisá internet y recargá.');
+}
+</script>
+</body>
+</html>
