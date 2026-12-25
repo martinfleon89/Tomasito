@@ -14,6 +14,7 @@ h1{font-size:30px;line-height:1.1;margin:0}
 p{margin:0}
 button,input,select{font:inherit;min-height:48px;border-radius:10px;border:1px solid #6d8578;padding:8px 16px;background:#24372d;color:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 .grande{min-height:92px;font-size:22px;font-weight:600;background:#f4f7f5;color:#14211b}
 .fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -51,12 +52,14 @@ video.espejo{transform:scaleX(-1)}
   <div id="pantalla" hidden><video id="video" autoplay playsinline muted></video></div>
 
   <div id="botonesCamara" class="fila" hidden>
+    <button id="microfono">Apagar micrófono</button>
     <button id="girar">Cambiar cámara</button>
     <label for="calidad">Calidad</label>
     <select id="calidad"><option value="480">480p</option><option value="720" selected>720p</option><option value="1080">1080p</option></select>
     <button id="codigoNuevo">Código nuevo</button>
   </div>
   <div id="botonesMonitor" class="fila" hidden>
+    <button id="sonido">Activar sonido</button>
     <button id="completa">Pantalla completa</button>
     <button id="espejo">Espejo</button>
     <button id="foto">Sacar foto</button>
@@ -92,15 +95,29 @@ function crearCodigo() {
 // ---------- Cámara ----------
 async function abrirCamara() {
   const alto = +$('calidad').value;
-  stream?.getTracks().forEach(t => t.stop());
-  stream = await navigator.mediaDevices.getUserMedia({
-    audio: false,
-    video: {facingMode: lado, height: {ideal: alto}, width: {ideal: Math.round(alto * 16 / 9)}}
-  });
+  const video = {facingMode: lado, height: {ideal: alto}, width: {ideal: Math.round(alto * 16 / 9)}};
+  const primera = !stream;
+  const micro = stream?.getAudioTracks()[0];
+  stream?.getVideoTracks().forEach(t => t.stop());
+  let nuevo;
+  if (primera) {
+    // Si no hay micrófono o no dan permiso, sigue solo con video.
+    try { nuevo = await navigator.mediaDevices.getUserMedia({video, audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: true}}); } catch {}
+  }
+  nuevo ||= await navigator.mediaDevices.getUserMedia({video});
+  if (micro) nuevo.addTrack(micro);
+  stream = nuevo;
   $('video').srcObject = stream;
   const pista = stream.getVideoTracks()[0];
   for (const c of llamadas.values())
-    c.peerConnection?.getSenders().forEach(s => s.replaceTrack(pista));
+    c.peerConnection?.getSenders().forEach(s => { if (s.track?.kind === 'video') s.replaceTrack(pista); });
+  verMicrofono();
+}
+
+function verMicrofono() {
+  const m = stream.getAudioTracks()[0];
+  $('microfono').disabled = !m;
+  $('microfono').textContent = !m ? 'Sin micrófono' : m.enabled ? 'Apagar micrófono' : 'Prender micrófono';
 }
 
 function contar() {
@@ -155,6 +172,11 @@ $('serCamara').onclick = async () => {
 $('girar').onclick = () => cambiar(() => lado = lado === 'user' ? 'environment' : 'user');
 $('calidad').onchange = () => cambiar(() => {});
 $('codigoNuevo').onclick = publicar;
+$('microfono').onclick = () => {
+  const m = stream.getAudioTracks()[0];
+  m.enabled = !m.enabled;
+  verMicrofono();
+};
 
 // ---------- Monitor ----------
 function reintentar(texto) {
@@ -162,6 +184,21 @@ function reintentar(texto) {
   clearTimeout(reintento);
   clearTimeout(espera);
   reintento = setTimeout(conectar, 4000);
+}
+
+let conSonido = true;
+async function reproducir() {
+  const v = $('video');
+  v.muted = !conSonido;
+  try { await v.play(); }
+  catch (e) {
+    // El navegador puede exigir un toque antes de dejar sonar.
+    if (e.name === 'NotAllowedError') { v.muted = true; v.play().catch(() => {}); }
+  }
+  verSonido();
+}
+function verSonido() {
+  $('sonido').textContent = $('video').muted ? 'Activar sonido' : 'Silenciar';
 }
 
 function conectar() {
@@ -183,7 +220,7 @@ function conectar() {
     llamada = l;
     l.on('stream', s => {
       $('video').srcObject = s;
-      $('video').play().catch(() => {});
+      reproducir();
       mostrar('pantalla', 'botonesMonitor');
       $('entrar').hidden = true;
     });
@@ -214,6 +251,8 @@ $('entrar').onsubmit = e => {
   noDormir();
   conectar();
 };
+$('video').addEventListener('volumechange', verSonido);
+$('sonido').onclick = () => { conSonido = $('video').muted; reproducir(); };
 $('completa').onclick = () => {
   if ($('pantalla').requestFullscreen) $('pantalla').requestFullscreen().catch(() => {});
   else $('video').webkitEnterFullscreen?.();
